@@ -1165,6 +1165,260 @@ body {
   line-height: 1.7;
 }
 
+/* 评价列表：固定约 3 条高度，超出可上下滑动查看更多 */
+.tang_review_list {
+  max-height: 322px;
+  overflow-y: auto;
+  padding-right: 6px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(94, 234, 212, 0.5) rgba(255, 255, 255, 0.05);
+}
+
+.tang_review_list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.tang_review_list::-webkit-scrollbar-track {
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.tang_review_list::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgba(94, 234, 212, 0.5);
+}
+
+.tang_review_list::-webkit-scrollbar-thumb:hover {
+  background: var(--tang_mint);
+}
+
+.tang_review_more_hint {
+  margin-top: 8px;
+  color: var(--tang_text_mute);
+  font-size: 12px;
+  text-align: center;
+  letter-spacing: 0.03em;
+}
+
+/* ==================== AI 宠物健康问答 ==================== */
+.tang_chat {
+  display: flex;
+  flex-direction: column;
+  max-width: 860px;
+  margin: 0 auto;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 18px;
+  background: var(--tang_card);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+}
+
+.tang_chat_head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.tang_chat_status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.tang_chat_status_dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--tang_mint);
+  box-shadow: 0 0 8px var(--tang_mint);
+  animation: tang_chat_pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes tang_chat_pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.8); }
+}
+
+.tang_chat_model {
+  color: var(--tang_text_mute);
+  font-size: 12px;
+}
+
+.tang_chat_messages {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  height: 420px;
+  padding: 20px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(94, 234, 212, 0.5) rgba(255, 255, 255, 0.05);
+}
+
+.tang_chat_messages::-webkit-scrollbar {
+  width: 6px;
+}
+
+.tang_chat_messages::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgba(94, 234, 212, 0.5);
+}
+
+.tang_chat_msg {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.tang_chat_msg_user {
+  justify-content: flex-end;
+}
+
+.tang_chat_avatar {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--tang_mint), var(--tang_sky));
+  color: #06222b;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.tang_chat_bubble {
+  max-width: 76%;
+  padding: 12px 16px;
+  border-radius: 14px;
+  font-size: 14px;
+  line-height: 1.7;
+  animation: tang_chat_in 0.3s ease;
+}
+
+@keyframes tang_chat_in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.tang_chat_msg_ai .tang_chat_bubble {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom-left-radius: 4px;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--tang_text_soft);
+}
+
+.tang_chat_msg_user .tang_chat_bubble {
+  border-bottom-right-radius: 4px;
+  background: linear-gradient(135deg, rgba(94, 234, 212, 0.22), rgba(56, 189, 248, 0.22));
+  color: var(--tang_text);
+}
+
+.tang_chat_line + .tang_chat_line {
+  margin-top: 6px;
+}
+
+.tang_chat_loading {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.tang_chat_dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--tang_mint);
+  animation: tang_chat_dot 1.2s ease-in-out infinite;
+}
+
+.tang_chat_dot:nth-child(2) { animation-delay: 0.2s; }
+.tang_chat_dot:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes tang_chat_dot {
+  0%, 100% { opacity: 0.3; transform: translateY(0); }
+  50% { opacity: 1; transform: translateY(-4px); }
+}
+
+.tang_chat_quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0 20px 14px;
+}
+
+.tang_chat_tag {
+  padding: 6px 13px;
+  border: 1px solid rgba(94, 234, 212, 0.25);
+  border-radius: 999px;
+  background: rgba(94, 234, 212, 0.06);
+  color: var(--tang_mint);
+  font-family: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.tang_chat_tag:hover {
+  background: rgba(94, 234, 212, 0.16);
+  transform: translateY(-2px);
+}
+
+.tang_chat_input {
+  display: flex;
+  gap: 12px;
+  padding: 16px 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.tang_chat_text {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.25);
+  color: var(--tang_text);
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.tang_chat_text:focus {
+  outline: none;
+  border-color: var(--tang_mint);
+  box-shadow: 0 0 0 3px rgba(94, 234, 212, 0.12);
+}
+
+.tang_chat_send {
+  flex-shrink: 0;
+  padding: 12px 26px;
+}
+
+.tang_chat_send:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@media (max-width: 640px) {
+  .tang_chat_messages {
+    height: 360px;
+    padding: 14px;
+  }
+
+  .tang_chat_bubble {
+    max-width: 86%;
+  }
+}
+
 /* 购物车入口与弹窗 */
 .tang_cart_entry {
   margin-top: 14px;

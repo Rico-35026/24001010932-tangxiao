@@ -774,3 +774,45 @@ Body: `{ "id":1, "type":"snack", "name":"...", "brand":"...", "price":29.99, "st
 ```json
 { "code": 400, "msg": "请提供正确的商品编号", "data": {} }
 ```
+
+## 2026-12-05 20:41:49
+
+**接口路径**：`/api/tang_ai/chat`
+
+**HTTP 方法**：`POST`
+
+**请求参数**（Body，JSON）
+
+| 参数名 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| question | string | 是 | 用户的宠物健康问题（1-500 字） |
+| history | array | 否 | 对话历史，元素为 {role:'user'/'assistant', content:string}，最多取最近 6 条 |
+
+请求示例：
+
+```json
+{ "question": "狗狗多久驱一次虫？", "history": [] }
+```
+
+**响应格式**：统一 JSON，`code = 0` 成功，非 0 失败。
+
+成功示例：
+
+```json
+{
+  "code": 0,
+  "msg": "AI 回答成功",
+  "data": {
+    "answer": "狗狗体内驱虫建议每3个月一次，体外每月一次……",
+    "model": "Qwen/Qwen2.5-7B-Instruct"
+  }
+}
+```
+
+失败示例：
+
+```json
+{ "code": 400, "msg": "请输入你想咨询的宠物健康问题", "data": {} }
+```
+
+**说明**：后端代理调用硅基流动大模型（https://api.siliconflow.cn/v1/chat/completions），密钥 `SILICONFLOW_API_KEY` 仅保存在服务端 `.env`，不暴露到前端；含 30 秒超时与异常兜底。

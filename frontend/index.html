@@ -1,63 +1,181 @@
 <!DOCTYPE html>
 <!--
-姓名：唐笑（tangxiao） | 学号：24001010932 | 时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash
+姓名：唐笑（tangxiao） | 学号：24001010932 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
 -->
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>宠物医疗平台 | 唐笑 24001010932</title>
-  <link rel="stylesheet" href="./css/tang_index.css">
+  <link rel="stylesheet" href="./css/tangxiao.css">
 </head>
 <body>
   <canvas id="tang_canvas" class="tang_canvas"></canvas>
   <div class="tang_aurora tang_aurora_left"></div>
   <div class="tang_aurora tang_aurora_right"></div>
 
+  <header class="tang_site_header" id="tang_site_header">
+    <a class="tang_brand" href="./index.html">
+      <span class="tang_brand_icon"><i class="tang_iconfont tang_icon_pet"></i></span>
+      <span>
+        <span class="tang_brand_name">宠物医疗平台</span>
+        <span class="tang_brand_sub">PET MEDICAL PLATFORM</span>
+      </span>
+    </a>
+    <nav class="tang_header_nav">
+      <a href="#tang_services">服务分类</a>
+      <a href="./list.html">商品列表</a>
+      <a href="./search.html">搜索</a>
+      <a href="./ai_chat.html">AI 问答</a>
+      <a href="./about.html">关于平台</a>
+      <a href="./database.html">数据库连接</a>
+      <a href="./admin.html">后台管理</a>
+    </nav>
+    <a class="tang_header_cta" href="./login.html">登录 / 个人中心</a>
+  </header>
+
   <main class="tang_main">
-    <header class="tang_header">
-      <div class="tang_badge">
-        <span class="tang_badge_dot"></span>
-        项目初始化完成
-      </div>
-      <h1 class="tang_title">宠物医疗<span class="tang_title_accent">平台</span></h1>
-      <p class="tang_subtitle">Pet Medical Platform · 一站式宠物健康与诊疗服务系统</p>
-      <ul class="tang_meta">
-        <li class="tang_meta_item"><span class="tang_meta_label">姓名</span><strong class="tang_meta_value">唐笑</strong></li>
-        <li class="tang_meta_item"><span class="tang_meta_label">学号</span><strong class="tang_meta_value">24001010932</strong></li>
-        <li class="tang_meta_item"><span class="tang_meta_label">项目类别</span><strong class="tang_meta_value">自选</strong></li>
-      </ul>
-    </header>
-
-    <section class="tang_nav_section" aria-labelledby="tang_nav_title">
-      <div class="tang_section_head">
-        <h2 id="tang_nav_title" class="tang_section_title">页面导航</h2>
-        <p class="tang_section_desc">以下为全部已完成页面的入口汇总（文件名含 detail 的详情页除外）</p>
+    <section class="tang_hero">
+      <span class="tang_hero_eyebrow">PROJECT · 24001010932 · PC 端</span>
+      <h1 class="tang_hero_title">宠物医疗<span>平台</span></h1>
+      <p class="tang_hero_desc">
+        为养宠家庭提供分类浏览、寄养托运、商城选购与在线就诊预约的一站式服务。
+        从下方服务分类进入各功能页面，所有数据均由本地后端接口驱动。
+      </p>
+      <div class="tang_hero_actions">
+        <a class="tang_btn_primary" href="#tang_services">浏览服务</a>
+        <a class="tang_btn_ghost" href="./medical_appointment.html">立即预约</a>
       </div>
 
-      <div class="tang_nav_grid">
-        <a class="tang_nav_card tang_nav_card_active" href="./index.html" aria-current="page">
-          <span class="tang_nav_index">01</span>
-          <h3 class="tang_nav_name">首页</h3>
-          <p class="tang_nav_desc">项目门户，展示基本信息与全部页面入口</p>
-          <span class="tang_nav_tip">当前页面</span>
-        </a>
-
-        <div class="tang_nav_card tang_nav_card_empty">
-          <span class="tang_nav_index">02</span>
-          <h3 class="tang_nav_name">更多页面建设中</h3>
-          <p class="tang_nav_desc">功能页完成后将在此处追加超链接入口</p>
-          <span class="tang_nav_tip">待接入</span>
+      <div class="tang_stats">
+        <div class="tang_stat">
+          <div class="tang_stat_num" id="tang_stat_category">--</div>
+          <div class="tang_stat_label">宠物分类</div>
+        </div>
+        <div class="tang_stat">
+          <div class="tang_stat_num" id="tang_stat_product">--</div>
+          <div class="tang_stat_label">在售商品</div>
+        </div>
+        <div class="tang_stat">
+          <div class="tang_stat_num" id="tang_stat_service">--</div>
+          <div class="tang_stat_label">服务项目</div>
+        </div>
+        <div class="tang_stat">
+          <div class="tang_stat_num" id="tang_stat_city">--</div>
+          <div class="tang_stat_label">托运城市</div>
         </div>
       </div>
     </section>
 
-    <footer class="tang_footer">
-      <span>宠物医疗平台 · Node.js + Express + MySQL</span>
-      <span>唐笑 · 24001010932</span>
-    </footer>
+    <section class="tang_section" id="tang_services">
+      <div class="tang_section_head">
+        <h2 class="tang_section_title">服务分类</h2>
+        <p class="tang_section_desc">按场景进入对应页面，子功能入口已收录在各卡片内</p>
+      </div>
+
+      <div class="tang_service_grid">
+        <article class="tang_service_card">
+          <span class="tang_service_icon"><i class="tang_iconfont tang_icon_pet"></i></span>
+          <h3 class="tang_service_name"><a href="./pet_category.html">宠物分类</a><small>PET CATEGORY</small></h3>
+          <p class="tang_service_desc">按物种浏览平台在册宠物，了解猫咪、狗狗、兔子、鹦鹉等常见宠物的饲养特点。</p>
+          <div class="tang_service_links">
+            <a href="./pet_category.html">全部分类</a>
+          </div>
+        </article>
+
+        <article class="tang_service_card">
+          <span class="tang_service_icon"><i class="tang_iconfont tang_icon_foster"></i></span>
+          <h3 class="tang_service_name"><a href="./pet_foster.html">宠物寄养</a><small>PET FOSTER</small></h3>
+          <p class="tang_service_desc">独立隔间、专人看护与每日视频反馈，出差旅行也能安心托付爱宠。</p>
+          <div class="tang_service_links">
+            <a href="./pet_foster.html">寄养房型</a>
+            <a href="./pet_transport.html">宠物托运</a>
+            <a href="./pet_home_service.html">上门服务</a>
+          </div>
+        </article>
+
+        <article class="tang_service_card">
+          <span class="tang_service_icon"><i class="tang_iconfont tang_icon_outfit"></i></span>
+          <h3 class="tang_service_name"><a href="./pet_mall.html">宠物商城</a><small>PET MALL</small></h3>
+          <p class="tang_service_desc">服装、玩具与零食三大品类，挑选适合自家宝贝的日常好物。</p>
+          <div class="tang_service_links">
+            <a href="./mall_clothing.html">宠物服装</a>
+            <a href="./mall_toys.html">宠物玩具</a>
+            <a href="./mall_snacks.html">宠物零食</a>
+          </div>
+        </article>
+
+        <article class="tang_service_card">
+          <span class="tang_service_icon"><i class="tang_iconfont tang_icon_medical"></i></span>
+          <h3 class="tang_service_name"><a href="./pet_medical.html">宠物医疗</a><small>MEDICAL CARE</small></h3>
+          <p class="tang_service_desc">在线预约门诊、查看常用药品与护理方案，让爱宠及时得到专业照护。</p>
+          <div class="tang_service_links">
+            <a href="./medical_appointment.html">看病预约</a>
+            <a href="./medical_medicine.html">宠物药品</a>
+            <a href="./ai_chat.html">AI 健康问答</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="tang_section" id="tang_recommend">
+      <div class="tang_section_head">
+        <h2 class="tang_section_title">热门推荐</h2>
+        <p class="tang_section_desc">来自商城数据库的热销单品，<a class="tang_section_more" href="./pet_mall.html">进入商城 →</a></p>
+      </div>
+      <div class="tang_product_grid" id="tang_product_grid"></div>
+    </section>
+
+    <section class="tang_section" id="tang_faq">
+      <div class="tang_section_head">
+        <h2 class="tang_section_title">常见问题</h2>
+        <p class="tang_section_desc">关于寄养、托运与就诊预约的高频问题</p>
+      </div>
+      <div class="tang_faq" id="tang_faq_list">
+        <div class="tang_faq_item" data-open="false">
+          <button class="tang_faq_question" type="button">宠物寄养需要提前准备什么？</button>
+          <div class="tang_faq_answer">建议提前确认寄养天数、疫苗与驱虫记录，并携带常用粮食与玩具；入住时会进行健康检查并登记喂食习惯。</div>
+        </div>
+        <div class="tang_faq_item" data-open="false">
+          <button class="tang_faq_question" type="button">宠物托运有哪些方式可选？</button>
+          <div class="tang_faq_answer">平台提供航空、铁路、宠物专车与门到门取送等方式，具体线路、检疫要求与报价可在宠物托运页查看。</div>
+        </div>
+        <div class="tang_faq_item" data-open="false">
+          <button class="tang_faq_question" type="button">在线预约后需要按时到院吗？</button>
+          <div class="tang_faq_answer">提交预约后前台会按预约时段安排接诊，请尽量提前 10 分钟到院；如需改期可联系前台调整。</div>
+        </div>
+        <div class="tang_faq_item" data-open="false">
+          <button class="tang_faq_question" type="button">商城药品可以直接购买吗？</button>
+          <div class="tang_faq_answer">非处方类护理用品可直接选购，处方类药品需凭医嘱购买，用药前请确认宠物体重与过敏史。</div>
+        </div>
+      </div>
+    </section>
   </main>
 
+  <footer class="tang_site_footer">
+    <div class="tang_footer_row">
+      <span>宠物医疗平台 · 唐笑 · 24001010932 · 自选题目 · PC 端</span>
+      <span class="tang_footer_links">
+        <a href="./pet_category.html">宠物分类</a>
+        <a href="./pet_foster.html">宠物寄养</a>
+        <a href="./pet_mall.html">宠物商城</a>
+        <a href="./list.html">商品列表</a>
+        <a href="./search.html">搜索</a>
+        <a href="./pet_medical.html">宠物医疗</a>
+        <a href="./ai_chat.html">AI 问答</a>
+        <a href="./login.html">登录</a>
+        <a href="./register.html">注册</a>
+        <a href="./profile.html">个人中心</a>
+        <a href="./about.html">关于平台</a>
+        <a href="./database.html">数据库连接</a>
+      </span>
+    </div>
+  </footer>
+
+  <button class="tang_back_top" id="tang_back_top" type="button" aria-label="返回顶部">↑</button>
+
+  <script src="./js/tang_page_common.js"></script>
   <script src="./js/tang_canvas.js"></script>
+  <script src="./js/tang_index.js"></script>
 </body>
 </html>
