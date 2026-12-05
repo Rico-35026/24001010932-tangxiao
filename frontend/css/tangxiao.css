@@ -1,0 +1,2729 @@
+/**
+ * 姓名：唐笑（tangxiao） | 学号：24001010932 | 时间：2026-12-03 | 大模型：GLM-5.3-Flash
+ * 全站统一样式表（阶段3要求：所有页面引用同一个外部 CSS，文件名为本人姓名全拼）
+ * 结构：图标字体 -> 通用基础与内页样式 -> 首页样式 -> 数据库连接页样式
+ */
+
+/* ==================== iconfont 图标字体（字体文件位于 ../fonts/） ==================== */
+
+@font-face {
+  font-family: "tang_iconfont";
+  src: url("../fonts/iconfont.woff2") format("woff2"),
+       url("../fonts/iconfont.woff") format("woff"),
+       url("../fonts/iconfont.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: block;
+}
+
+.tang_iconfont {
+  font-family: "tang_iconfont" !important;
+  font-style: normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.tang_icon_bath::before { content: "\ea01"; }
+.tang_icon_foster::before { content: "\ea02"; }
+.tang_icon_home::before { content: "\ea03"; }
+.tang_icon_medical::before { content: "\ea04"; }
+.tang_icon_medicine::before { content: "\ea05"; }
+.tang_icon_outfit::before { content: "\ea06"; }
+.tang_icon_pet::before { content: "\ea07"; }
+.tang_icon_toy::before { content: "\ea08"; }
+
+/**
+ * 姓名：唐笑（tangxiao） | 学号：24001010932 | 时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash
+ * 内页通用样式：分类 / 寄养 / 商城 / 医疗及子页面
+ */
+
+:root {
+  --tang_bg_deep: #040d14;
+  --tang_bg_mid: #071a24;
+  --tang_mint: #5eead4;
+  --tang_sky: #7dd3fc;
+  --tang_text: #e6f6f4;
+  --tang_text_soft: rgba(230, 246, 244, 0.62);
+  --tang_text_mute: rgba(230, 246, 244, 0.42);
+  --tang_line: rgba(94, 234, 212, 0.18);
+  --tang_card: rgba(255, 255, 255, 0.045);
+  --tang_success: #4ade80;
+  --tang_error: #fb7185;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  position: relative;
+  overflow-x: hidden;
+  font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  color: var(--tang_text);
+  background:
+    radial-gradient(1200px 700px at 12% -10%, rgba(94, 234, 212, 0.14), transparent 60%),
+    radial-gradient(1000px 620px at 92% 8%, rgba(125, 211, 252, 0.12), transparent 62%),
+    linear-gradient(160deg, var(--tang_bg_deep) 0%, var(--tang_bg_mid) 55%, #04121a 100%);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+}
+
+.tang_canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  pointer-events: none;
+}
+
+.tang_aurora {
+  position: fixed;
+  z-index: 0;
+  width: 46vw;
+  height: 46vw;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.42;
+  pointer-events: none;
+}
+
+.tang_aurora_left {
+  left: -16vw;
+  bottom: -18vw;
+  background: radial-gradient(circle, rgba(94, 234, 212, 0.35), transparent 68%);
+  animation: tang_float 16s ease-in-out infinite;
+}
+
+.tang_aurora_right {
+  right: -18vw;
+  top: -20vw;
+  background: radial-gradient(circle, rgba(96, 165, 250, 0.32), transparent 68%);
+  animation: tang_float 20s ease-in-out infinite reverse;
+}
+
+@keyframes tang_float {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(3vw, -3vw, 0) scale(1.08); }
+}
+
+.tang_page {
+  position: relative;
+  z-index: 1;
+  width: min(1120px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: clamp(28px, 6vh, 64px) 0 40px;
+}
+
+/* 面包屑 */
+.tang_crumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 26px;
+  color: var(--tang_text_mute);
+  font-size: 13px;
+}
+
+.tang_crumb a {
+  color: var(--tang_text_soft);
+  text-decoration: none;
+  transition: color 0.22s ease;
+}
+
+.tang_crumb a:hover {
+  color: var(--tang_mint);
+}
+
+.tang_crumb_sep {
+  color: rgba(230, 246, 244, 0.25);
+}
+
+.tang_crumb_current {
+  color: var(--tang_mint);
+}
+
+/* 页头 */
+.tang_page_head {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  animation: tang_rise 0.6s ease both;
+}
+
+.tang_page_icon {
+  flex: 0 0 58px;
+  width: 58px;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--tang_line);
+  border-radius: 16px;
+  background: rgba(94, 234, 212, 0.08);
+  color: var(--tang_mint);
+  font-size: 30px;
+}
+
+.tang_page_title {
+  font-size: clamp(24px, 3.4vw, 34px);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.tang_page_desc {
+  margin-top: 8px;
+  color: var(--tang_text_soft);
+  font-size: 13.5px;
+  line-height: 1.7;
+}
+
+/* 子栏目入口 */
+.tang_section {
+  margin-top: 34px;
+  scroll-margin-top: 24px;
+  animation: tang_rise 0.6s ease 0.08s both;
+}
+
+.tang_paragraph {
+  max-width: 880px;
+  margin-top: 14px;
+  color: var(--tang_text_soft);
+  font-size: 13.5px;
+  line-height: 1.9;
+}
+
+/* 托运页：快捷入口 */
+.tang_hero_actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 14px;
+}
+
+.tang_hero_action {
+  display: block;
+  padding: 18px 20px;
+  border: 1px solid rgba(94, 234, 212, 0.24);
+  border-radius: 16px;
+  background: linear-gradient(140deg, rgba(94, 234, 212, 0.1), rgba(125, 211, 252, 0.05));
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.26s ease, border-color 0.26s ease, box-shadow 0.26s ease;
+}
+
+.tang_hero_action:hover {
+  transform: translateY(-3px);
+  border-color: rgba(94, 234, 212, 0.55);
+  box-shadow: 0 22px 44px -30px rgba(94, 234, 212, 0.9);
+}
+
+.tang_hero_action_title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.tang_hero_action_title::after {
+  content: "→";
+  color: rgba(94, 234, 212, 0.7);
+  font-size: 15px;
+}
+
+.tang_hero_action_desc {
+  display: block;
+  margin-top: 9px;
+  color: var(--tang_text_mute);
+  font-size: 12.5px;
+  line-height: 1.7;
+}
+
+/* 费用与手续等说明卡片 */
+.tang_info_grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(238px, 1fr));
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.tang_info_item {
+  padding: 16px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  background: var(--tang_card);
+}
+
+.tang_info_title {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.tang_info_desc {
+  margin-top: 8px;
+  color: var(--tang_text_soft);
+  font-size: 12.5px;
+  line-height: 1.8;
+}
+
+.tang_hint {
+  margin-top: 14px;
+  padding: 12px 16px;
+  border-left: 2px solid rgba(94, 234, 212, 0.55);
+  border-radius: 0 10px 10px 0;
+  background: rgba(94, 234, 212, 0.05);
+  color: var(--tang_text_mute);
+  font-size: 12.5px;
+  line-height: 1.8;
+}
+
+.tang_section_title {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: rgba(230, 246, 244, 0.86);
+}
+
+.tang_section_title::before {
+  content: "";
+  display: inline-block;
+  width: 4px;
+  height: 15px;
+  margin-right: 9px;
+  border-radius: 4px;
+  vertical-align: -2px;
+  background: linear-gradient(180deg, var(--tang_mint), var(--tang_sky));
+}
+
+.tang_section_tip {
+  margin-top: 8px;
+  color: var(--tang_text_mute);
+  font-size: 12.5px;
+}
+
+.tang_links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.tang_link_card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 20px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 16px;
+  background: var(--tang_card);
+  text-decoration: none;
+  color: inherit;
+  backdrop-filter: blur(12px);
+  transition: transform 0.26s ease, border-color 0.26s ease, box-shadow 0.26s ease;
+}
+
+.tang_link_card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(94, 234, 212, 0.45);
+  box-shadow: 0 20px 44px -30px rgba(94, 234, 212, 0.8);
+}
+
+.tang_link_icon {
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: rgba(94, 234, 212, 0.1);
+  color: var(--tang_mint);
+  font-size: 22px;
+}
+
+.tang_link_name {
+  font-size: 15.5px;
+  font-weight: 700;
+}
+
+.tang_link_desc {
+  margin-top: 5px;
+  color: var(--tang_text_mute);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.tang_link_arrow {
+  margin-left: auto;
+  color: rgba(94, 234, 212, 0.55);
+  font-size: 16px;
+}
+
+/* 数据卡片网格 */
+.tang_grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(258px, 1fr));
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.tang_card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  background: var(--tang_card);
+  backdrop-filter: blur(10px);
+  transition: transform 0.26s ease, border-color 0.26s ease;
+}
+
+.tang_card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(94, 234, 212, 0.38);
+}
+
+/* 卡片图片：分类与商品列表共用，固定比例 + 悬停缩放 */
+.tang_card_media,
+.tang_product_media {
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.tang_card_media img,
+.tang_product_media img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.tang_card:hover .tang_card_media img,
+.tang_product_card:hover .tang_product_media img {
+  transform: scale(1.05);
+}
+
+/* 详情页商品大图 */
+.tang_detail_media {
+  overflow: hidden;
+  margin-bottom: 18px;
+  border-radius: 14px;
+}
+
+.tang_detail_media img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+/* 详情页多图画廊：左右滑动切换 */
+.tang_gallery {
+  position: relative;
+  outline: none;
+}
+
+.tang_gallery:focus-visible {
+  box-shadow: 0 0 0 2px var(--tang_mint);
+}
+
+.tang_gallery_track {
+  display: flex;
+  transition: transform 0.4s ease;
+}
+
+.tang_gallery_slide {
+  flex: 0 0 100%;
+  width: 100%;
+  user-select: none;
+}
+
+.tang_gallery_arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0 0 3px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 50%;
+  background: rgba(10, 31, 41, 0.72);
+  color: var(--tang_text);
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.tang_gallery_arrow:hover {
+  border-color: var(--tang_mint);
+  background: rgba(10, 31, 41, 0.95);
+  color: var(--tang_mint);
+}
+
+.tang_gallery_prev {
+  left: 12px;
+}
+
+.tang_gallery_next {
+  right: 12px;
+}
+
+.tang_gallery_dots {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  z-index: 2;
+  display: flex;
+  gap: 7px;
+  transform: translateX(-50%);
+}
+
+.tang_gallery_dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.45);
+  cursor: pointer;
+  transition: width 0.3s ease, background 0.3s ease;
+}
+
+.tang_gallery_dot[data-active="true"] {
+  width: 22px;
+  background: var(--tang_mint);
+}
+
+.tang_gallery_counter {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 2;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(10, 31, 41, 0.72);
+  color: var(--tang_text_soft);
+  font-size: 12px;
+}
+
+.tang_card_top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.tang_card_name {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.tang_card_extra {
+  color: var(--tang_text_mute);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+.tang_card_desc {
+  color: var(--tang_text_soft);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.tang_card_meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 4px;
+}
+
+.tang_tag {
+  padding: 3px 10px;
+  border: 1px solid rgba(94, 234, 212, 0.24);
+  border-radius: 999px;
+  color: rgba(94, 234, 212, 0.85);
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+}
+
+.tang_price {
+  color: var(--tang_mint);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.tang_price small {
+  margin-left: 2px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--tang_text_mute);
+}
+
+/* 加载 / 空 / 错误状态 */
+.tang_state {
+  grid-column: 1 / -1;
+  padding: 34px 20px;
+  border: 1px dashed rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  color: var(--tang_text_mute);
+  font-size: 13.5px;
+  text-align: center;
+}
+
+.tang_state_error {
+  border-color: rgba(251, 113, 133, 0.4);
+  color: rgba(251, 113, 133, 0.9);
+}
+
+/* 表单 */
+.tang_form {
+  margin-top: 18px;
+  padding: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 18px;
+  background: var(--tang_card);
+  backdrop-filter: blur(12px);
+}
+
+.tang_form_row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.tang_field {
+  margin-bottom: 16px;
+}
+
+.tang_field_label {
+  display: block;
+  margin-bottom: 7px;
+  color: rgba(230, 246, 244, 0.66);
+  font-size: 12.5px;
+  letter-spacing: 0.08em;
+}
+
+.tang_input,
+.tang_select,
+.tang_textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 11px;
+  background: rgba(4, 14, 20, 0.55);
+  color: var(--tang_text);
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.tang_textarea {
+  min-height: 84px;
+  resize: vertical;
+  line-height: 1.7;
+}
+
+.tang_input::placeholder,
+.tang_textarea::placeholder {
+  color: rgba(230, 246, 244, 0.3);
+}
+
+.tang_input:focus,
+.tang_select:focus,
+.tang_textarea:focus {
+  border-color: rgba(94, 234, 212, 0.6);
+  box-shadow: 0 0 0 3px rgba(94, 234, 212, 0.12);
+}
+
+.tang_select option {
+  background: #071a24;
+  color: var(--tang_text);
+}
+
+.tang_submit {
+  width: 100%;
+  padding: 13px 20px;
+  border: 0;
+  border-radius: 11px;
+  background: linear-gradient(96deg, var(--tang_mint), var(--tang_sky));
+  color: #052029;
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, opacity 0.22s ease;
+}
+
+.tang_submit:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 36px -22px rgba(94, 234, 212, 0.85);
+}
+
+.tang_submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.tang_notice {
+  margin-top: 16px;
+  padding: 12px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+
+.tang_notice[data-state="success"] {
+  border-color: rgba(74, 222, 128, 0.45);
+  background: rgba(74, 222, 128, 0.08);
+  color: var(--tang_success);
+}
+
+.tang_notice[data-state="error"] {
+  border-color: rgba(251, 113, 133, 0.45);
+  background: rgba(251, 113, 133, 0.08);
+  color: var(--tang_error);
+}
+
+.tang_notice[data-state="info"] {
+  border-color: rgba(125, 211, 252, 0.45);
+  background: rgba(125, 211, 252, 0.08);
+  color: #7dd3fc;
+}
+
+/* 预约记录 */
+.tang_appt_list {
+  display: grid;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.tang_appt {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr 1.6fr auto;
+  gap: 12px;
+  align-items: center;
+  padding: 14px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  background: var(--tang_card);
+  font-size: 13px;
+}
+
+.tang_appt_name {
+  font-weight: 700;
+}
+
+.tang_appt_name small {
+  display: block;
+  margin-top: 4px;
+  color: var(--tang_text_mute);
+  font-weight: 400;
+  font-size: 12px;
+}
+
+.tang_appt_dept {
+  color: var(--tang_text_soft);
+}
+
+.tang_appt_symptom {
+  color: var(--tang_text_soft);
+  line-height: 1.6;
+}
+
+.tang_badge_status {
+  justify-self: end;
+  padding: 4px 12px;
+  border: 1px solid rgba(94, 234, 212, 0.3);
+  border-radius: 999px;
+  color: var(--tang_mint);
+  font-size: 11.5px;
+  white-space: nowrap;
+}
+
+.tang_badge_status[data-status="已完成"] {
+  border-color: rgba(255, 255, 255, 0.16);
+  color: var(--tang_text_mute);
+}
+
+/* 页脚 */
+.tang_footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 48px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  color: rgba(230, 246, 244, 0.38);
+  font-size: 12.5px;
+  letter-spacing: 0.06em;
+}
+
+@keyframes tang_rise {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 640px) {
+  .tang_page {
+    width: calc(100% - 28px);
+    padding-top: 24px;
+  }
+
+  .tang_page_head {
+    align-items: flex-start;
+  }
+
+  .tang_appt {
+    grid-template-columns: 1fr auto;
+  }
+
+  .tang_appt_symptom {
+    grid-column: 1 / -1;
+  }
+
+  .tang_footer {
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tang_aurora {
+    animation: none;
+  }
+}
+
+/* 列表筛选栏 */
+.tang_filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.tang_filter_link {
+  padding: 8px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  color: var(--tang_text_soft);
+  font-size: 13px;
+  text-decoration: none;
+  transition: border-color 0.22s ease, background 0.22s ease, color 0.22s ease;
+}
+
+.tang_filter_link:hover {
+  border-color: rgba(94, 234, 212, 0.45);
+  color: var(--tang_mint);
+}
+
+.tang_filter_link[data-active="true"] {
+  border-color: rgba(94, 234, 212, 0.55);
+  background: rgba(94, 234, 212, 0.12);
+  color: var(--tang_mint);
+}
+
+.tang_filter_search {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.tang_filter_input {
+  width: 190px;
+  padding: 8px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  background: rgba(4, 14, 20, 0.55);
+  color: var(--tang_text);
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+}
+
+.tang_filter_input:focus {
+  border-color: rgba(94, 234, 212, 0.6);
+}
+
+.tang_filter_btn {
+  padding: 8px 18px;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(96deg, var(--tang_mint), var(--tang_sky));
+  color: #052029;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* 分页 */
+.tang_pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+.tang_pager_btn {
+  min-width: 38px;
+  padding: 8px 13px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--tang_text_soft);
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition: border-color 0.22s ease, color 0.22s ease, background 0.22s ease;
+}
+
+.tang_pager_btn:hover:not(:disabled) {
+  border-color: rgba(94, 234, 212, 0.5);
+  color: var(--tang_mint);
+}
+
+.tang_pager_btn[data-active="true"] {
+  border-color: rgba(94, 234, 212, 0.6);
+  background: rgba(94, 234, 212, 0.14);
+  color: var(--tang_mint);
+  font-weight: 700;
+}
+
+.tang_pager_btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.tang_pager_info {
+  margin-left: auto;
+  color: var(--tang_text_mute);
+  font-size: 12.5px;
+}
+
+/* 卡片内链接 */
+.tang_card_link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.tang_card_link:hover .tang_card_name {
+  color: var(--tang_mint);
+}
+
+.tang_card_more {
+  margin-top: 2px;
+  color: rgba(94, 234, 212, 0.8);
+  font-size: 12.5px;
+  text-decoration: none;
+}
+
+.tang_card_more:hover {
+  color: var(--tang_mint);
+}
+
+/* 通用按钮 */
+.tang_btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 22px;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  font-family: inherit;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.tang_btn:hover {
+  transform: translateY(-2px);
+}
+
+.tang_btn_primary {
+  background: linear-gradient(96deg, var(--tang_mint), var(--tang_sky));
+  color: #052029;
+}
+
+.tang_btn_primary:hover {
+  box-shadow: 0 18px 36px -22px rgba(94, 234, 212, 0.85);
+}
+
+.tang_btn_ghost {
+  border-color: rgba(255, 255, 255, 0.16);
+  color: var(--tang_text_soft);
+}
+
+.tang_btn_ghost:hover {
+  border-color: rgba(94, 234, 212, 0.5);
+  color: var(--tang_mint);
+}
+
+/* 商品详情 */
+.tang_detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 18px;
+  margin-top: 20px;
+  animation: tang_rise 0.6s ease 0.08s both;
+}
+
+.tang_detail_panel {
+  padding: 26px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 18px;
+  background: var(--tang_card);
+  backdrop-filter: blur(12px);
+}
+
+.tang_detail_brand {
+  display: inline-block;
+  padding: 4px 12px;
+  border: 1px solid rgba(94, 234, 212, 0.3);
+  border-radius: 999px;
+  color: rgba(94, 234, 212, 0.85);
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
+}
+
+.tang_detail_name {
+  margin-top: 14px;
+  font-size: clamp(22px, 2.6vw, 28px);
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.tang_detail_price {
+  margin-top: 16px;
+  color: var(--tang_mint);
+  font-size: 32px;
+  font-weight: 800;
+}
+
+.tang_detail_price small {
+  margin-left: 4px;
+  color: var(--tang_text_mute);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.tang_detail_meta {
+  display: grid;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.tang_detail_row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 9px;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.08);
+  color: var(--tang_text_mute);
+  font-size: 13px;
+}
+
+.tang_detail_row b {
+  color: var(--tang_text);
+  font-weight: 600;
+}
+
+.tang_detail_desc {
+  margin-top: 18px;
+  color: var(--tang_text_soft);
+  font-size: 13.5px;
+  line-height: 1.9;
+}
+
+.tang_detail_actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+/* 商品规格选择 */
+.tang_spec_box {
+  margin: 18px 0 2px;
+}
+
+.tang_spec_label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--tang_text_mute);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+}
+
+.tang_spec_list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tang_spec_chip {
+  padding: 7px 15px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--tang_text_soft);
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition: border-color 0.25s ease, color 0.25s ease, background 0.25s ease, transform 0.25s ease;
+}
+
+.tang_spec_chip:hover {
+  border-color: rgba(94, 234, 212, 0.5);
+  color: var(--tang_mint);
+  transform: translateY(-1px);
+}
+
+.tang_spec_chip[data-active="true"] {
+  border-color: var(--tang_mint);
+  background: rgba(94, 234, 212, 0.14);
+  color: var(--tang_mint);
+}
+
+/* 用户评价 */
+.tang_review_box {
+  margin-top: 6px;
+}
+
+.tang_review_head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.tang_review_score {
+  color: var(--tang_mint);
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.tang_review_stars {
+  color: #fbbf24;
+  font-size: 13px;
+  letter-spacing: 2px;
+}
+
+.tang_review_count {
+  color: var(--tang_text_mute);
+  font-size: 12px;
+}
+
+.tang_review_item {
+  padding: 12px 0;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.09);
+}
+
+.tang_review_item:last-child {
+  border-bottom: 0;
+}
+
+.tang_review_meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+  color: var(--tang_text_mute);
+  font-size: 12px;
+}
+
+.tang_review_text {
+  margin-top: 4px;
+  color: var(--tang_text_soft);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* 购物车入口与弹窗 */
+.tang_cart_entry {
+  margin-top: 14px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--tang_sky);
+  font-family: inherit;
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.tang_cart_entry:hover {
+  color: var(--tang_mint);
+}
+
+.tang_cart_modal {
+  width: min(600px, calc(100% - 32px));
+}
+
+.tang_cart_body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tang_cart_item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.tang_cart_info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.tang_cart_info b {
+  font-size: 14px;
+}
+
+.tang_cart_spec {
+  color: var(--tang_text_mute);
+  font-size: 12px;
+}
+
+.tang_cart_ops {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.tang_cart_price {
+  color: var(--tang_mint);
+  font-weight: 700;
+}
+
+.tang_cart_foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.tang_cart_total {
+  color: var(--tang_mint);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+/* 轻提示 */
+.tang_toast {
+  position: fixed;
+  left: 50%;
+  bottom: 36px;
+  z-index: 200;
+  padding: 11px 20px;
+  border: 1px solid rgba(94, 234, 212, 0.45);
+  border-radius: 999px;
+  background: rgba(10, 31, 41, 0.96);
+  color: var(--tang_mint);
+  font-size: 13px;
+  opacity: 0;
+  transform: translate(-50%, 16px);
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.tang_toast.tang_show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* 登录 / 注册 */
+.tang_auth_wrap {
+  display: flex;
+  justify-content: center;
+  padding: 26px 0 8px;
+}
+
+.tang_auth_card {
+  width: min(460px, 100%);
+  padding: 30px 28px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 20px;
+  background: var(--tang_card);
+  backdrop-filter: blur(12px);
+  animation: tang_rise 0.6s ease both;
+}
+
+.tang_auth_title {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.tang_auth_sub {
+  margin-top: 8px;
+  color: var(--tang_text_mute);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.tang_auth_card .tang_form {
+  margin-top: 20px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  backdrop-filter: none;
+}
+
+.tang_auth_tip {
+  margin-top: 14px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: rgba(94, 234, 212, 0.06);
+  color: var(--tang_text_mute);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.tang_auth_foot {
+  margin-top: 18px;
+  text-align: center;
+  color: var(--tang_text_mute);
+  font-size: 13px;
+}
+
+.tang_auth_foot a {
+  color: var(--tang_mint);
+  text-decoration: none;
+}
+
+.tang_auth_foot a:hover {
+  text-decoration: underline;
+}
+
+/* 个人中心 */
+.tang_profile {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 18px;
+  margin-top: 20px;
+  animation: tang_rise 0.6s ease 0.08s both;
+}
+
+.tang_profile_card {
+  padding: 24px 22px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 18px;
+  background: var(--tang_card);
+  backdrop-filter: blur(12px);
+}
+
+.tang_avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  margin-bottom: 14px;
+  border: 1px solid var(--tang_line);
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(94, 234, 212, 0.25), rgba(125, 211, 252, 0.18));
+  color: var(--tang_mint);
+  font-size: 30px;
+  font-weight: 800;
+}
+
+.tang_profile_name {
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.tang_profile_sub {
+  margin-top: 6px;
+  color: var(--tang_text_mute);
+  font-size: 12.5px;
+  line-height: 1.7;
+}
+
+.tang_profile_stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.tang_profile_stat {
+  padding: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  text-align: center;
+}
+
+.tang_profile_stat b {
+  display: block;
+  color: var(--tang_mint);
+  font-size: 18px;
+}
+
+.tang_profile_stat span {
+  color: var(--tang_text_mute);
+  font-size: 12px;
+}
+
+.tang_logout {
+  width: 100%;
+  margin-top: 16px;
+  padding: 10px;
+  border: 1px solid rgba(251, 113, 133, 0.4);
+  border-radius: 11px;
+  background: rgba(251, 113, 133, 0.08);
+  color: var(--tang_error);
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.22s ease;
+}
+
+.tang_logout:hover {
+  background: rgba(251, 113, 133, 0.16);
+}
+
+/* 关于页 */
+.tang_about_grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+  margin-top: 16px;
+}
+
+@media (max-width: 860px) {
+  .tang_detail,
+  .tang_profile {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .tang_filter_search {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .tang_filter_input {
+    flex: 1;
+    width: auto;
+  }
+
+  .tang_pager_info {
+    width: 100%;
+    margin-left: 0;
+  }
+}
+
+/* ===================== 后台管理 ===================== */
+.tang_admin_header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 14px 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(4, 14, 20, 0.85);
+  backdrop-filter: blur(10px);
+}
+
+.tang_admin_brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--tang_mint);
+  font-size: 16px;
+  font-weight: 800;
+  text-decoration: none;
+  letter-spacing: 0.04em;
+}
+
+.tang_admin_brand i {
+  font-size: 22px;
+}
+
+.tang_admin_nav {
+  display: flex;
+  gap: 6px;
+  margin-left: 20px;
+}
+
+.tang_admin_nav a {
+  padding: 8px 16px;
+  border-radius: 8px;
+  color: var(--tang_text_soft);
+  font-size: 13.5px;
+  text-decoration: none;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.tang_admin_nav a:hover,
+.tang_admin_nav a[data-active="true"] {
+  background: rgba(94, 234, 212, 0.14);
+  color: var(--tang_mint);
+}
+
+.tang_admin_user {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--tang_text_soft);
+  font-size: 13px;
+}
+
+.tang_admin_user b {
+  color: var(--tang_mint);
+  font-weight: 600;
+}
+
+.tang_admin_logout {
+  padding: 6px 14px;
+  border: 1px solid rgba(251, 113, 133, 0.4);
+  border-radius: 8px;
+  background: rgba(251, 113, 133, 0.08);
+  color: var(--tang_error);
+  font-family: inherit;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+
+.tang_admin_container {
+  width: min(1280px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 28px 0 48px;
+}
+
+/* 后台页脚：复用 tang_footer 布局，宽度与后台容器一致 */
+.tang_admin_footer {
+  width: min(1280px, calc(100% - 48px));
+  margin: 0 auto 24px;
+}
+
+.tang_admin_title {
+  margin-bottom: 18px;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.tang_admin_stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.tang_admin_stat {
+  padding: 20px 22px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 14px;
+  background: var(--tang_card);
+  backdrop-filter: blur(10px);
+}
+
+.tang_admin_stat_label {
+  color: var(--tang_text_mute);
+  font-size: 13px;
+}
+
+.tang_admin_stat_num {
+  margin-top: 8px;
+  color: var(--tang_mint);
+  font-size: 30px;
+  font-weight: 800;
+}
+
+.tang_admin_charts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.tang_admin_chart_card {
+  padding: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 14px;
+  background: var(--tang_card);
+  backdrop-filter: blur(10px);
+}
+
+.tang_admin_chart_card h3 {
+  margin-bottom: 14px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.tang_admin_chart {
+  width: 100%;
+  height: 300px;
+}
+
+/* 表格 */
+.tang_table_wrap {
+  overflow-x: auto;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 14px;
+  background: var(--tang_card);
+  backdrop-filter: blur(10px);
+}
+
+.tang_table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+
+.tang_table th,
+.tang_table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.tang_table th {
+  color: var(--tang_text_mute);
+  font-weight: 600;
+  font-size: 12.5px;
+  letter-spacing: 0.04em;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.tang_table td {
+  color: var(--tang_text_soft);
+}
+
+.tang_table tr:last-child td {
+  border-bottom: 0;
+}
+
+.tang_table tr:hover td {
+  background: rgba(94, 234, 212, 0.05);
+}
+
+.tang_table_actions {
+  display: flex;
+  gap: 8px;
+}
+
+.tang_table_btn {
+  padding: 5px 11px;
+  border: 0;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.tang_table_btn_info {
+  background: rgba(125, 211, 252, 0.15);
+  color: var(--tang_sky);
+}
+
+.tang_table_btn_edit {
+  background: rgba(94, 234, 212, 0.15);
+  color: var(--tang_mint);
+}
+
+.tang_table_btn_del {
+  background: rgba(251, 113, 133, 0.15);
+  color: var(--tang_error);
+}
+
+/* 弹窗 */
+.tang_modal_mask {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(4px);
+}
+
+.tang_modal_mask[data-show="true"] {
+  display: flex;
+}
+
+.tang_modal {
+  width: min(540px, calc(100% - 32px));
+  max-height: 86vh;
+  overflow-y: auto;
+  padding: 24px 26px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  background: #0a1f29;
+  box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.7);
+  animation: tang_rise 0.3s ease;
+}
+
+.tang_modal_head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.tang_modal_head h3 {
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.tang_modal_close {
+  padding: 4px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--tang_text_soft);
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.tang_modal .tang_form_row {
+  grid-template-columns: 1fr;
+}
+
+/* 后台无权访问遮罩 */
+.tang_forbidden_box {
+  width: min(420px, calc(100% - 32px));
+  max-height: none;
+  text-align: center;
+}
+
+.tang_forbidden_icon {
+  width: 64px;
+  height: 64px;
+  margin: 4px auto 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid rgba(251, 113, 133, 0.4);
+  background: rgba(251, 113, 133, 0.12);
+  color: #fb7185;
+  font-size: 30px;
+}
+
+.tang_forbidden_box h3 {
+  margin: 0 0 10px;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.tang_forbidden_msg {
+  margin: 0 0 20px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--tang_text_soft);
+}
+
+.tang_forbidden_actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* 确认弹窗（自定义悬浮，替代原生 confirm） */
+.tang_confirm_box {
+  width: min(400px, calc(100% - 32px));
+  max-height: none;
+  text-align: center;
+}
+
+.tang_confirm_msg {
+  padding: 10px 4px 22px;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--tang_text);
+}
+
+.tang_confirm_actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+.tang_confirm_actions .tang_btn {
+  min-width: 96px;
+  padding: 9px 22px;
+  font-size: 14px;
+}
+
+.tang_badge {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+}
+
+.tang_badge_green { background: rgba(74, 222, 128, 0.15); color: var(--tang_success); }
+.tang_badge_blue { background: rgba(125, 211, 252, 0.15); color: var(--tang_sky); }
+.tang_badge_red { background: rgba(251, 113, 133, 0.15); color: var(--tang_error); }
+.tang_badge_mint { background: rgba(94, 234, 212, 0.15); color: var(--tang_mint); }
+
+.tang_admin_tip {
+  margin-top: 10px;
+  color: var(--tang_text_mute);
+  font-size: 12.5px;
+}
+
+@media (max-width: 860px) {
+  .tang_admin_charts {
+    grid-template-columns: 1fr;
+  }
+  .tang_admin_nav {
+    margin-left: 0;
+    flex-wrap: wrap;
+  }
+  .tang_admin_user {
+    width: 100%;
+    margin-left: 0;
+  }
+}
+
+/* ==================== 首页样式 ==================== */
+
+
+.tang_site_header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 16px clamp(20px, 4vw, 56px);
+  border-bottom: 1px solid transparent;
+  transition: background 0.3s ease, border-color 0.3s ease, padding 0.3s ease;
+}
+
+.tang_site_header[data-scrolled="true"] {
+  padding-top: 11px;
+  padding-bottom: 11px;
+  border-bottom-color: rgba(255, 255, 255, 0.07);
+  background: rgba(4, 13, 20, 0.72);
+  backdrop-filter: blur(16px);
+}
+
+.tang_brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--tang_text);
+}
+
+.tang_brand_icon {
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--tang_line);
+  border-radius: 11px;
+  background: rgba(94, 234, 212, 0.1);
+  color: var(--tang_mint);
+  font-size: 20px;
+}
+
+.tang_brand_name {
+  font-size: 15.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.tang_brand_sub {
+  display: block;
+  margin-top: 2px;
+  color: var(--tang_text_mute);
+  font-size: 10.5px;
+  letter-spacing: 0.18em;
+}
+
+.tang_header_nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 2.4vw, 30px);
+}
+
+.tang_header_nav a {
+  color: var(--tang_text_soft);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  transition: color 0.22s ease;
+}
+
+.tang_header_nav a:hover {
+  color: var(--tang_mint);
+}
+
+.tang_header_cta {
+  padding: 9px 18px;
+  border: 1px solid rgba(94, 234, 212, 0.45);
+  border-radius: 999px;
+  color: var(--tang_mint);
+  font-size: 12.5px;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  transition: background 0.22s ease, box-shadow 0.22s ease;
+}
+
+.tang_header_cta:hover {
+  background: rgba(94, 234, 212, 0.12);
+  box-shadow: 0 12px 30px -18px rgba(94, 234, 212, 0.9);
+}
+
+/* 主体 */
+.tang_main {
+  position: relative;
+  z-index: 1;
+  width: min(1120px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 120px 0 40px;
+}
+
+.tang_hero {
+  padding: 26px 0 10px;
+  animation: tang_rise 0.7s ease both;
+}
+
+.tang_hero_eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 14px;
+  border: 1px solid rgba(94, 234, 212, 0.3);
+  border-radius: 999px;
+  color: rgba(94, 234, 212, 0.85);
+  font-size: 11.5px;
+  letter-spacing: 0.16em;
+}
+
+.tang_hero_title {
+  margin-top: 20px;
+  font-size: clamp(34px, 5vw, 56px);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  line-height: 1.16;
+}
+
+.tang_hero_title span {
+  background: linear-gradient(96deg, var(--tang_mint), var(--tang_sky));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.tang_hero_desc {
+  max-width: 620px;
+  margin-top: 16px;
+  color: var(--tang_text_soft);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.tang_hero_actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 26px;
+}
+
+.tang_btn_primary,
+.tang_btn_ghost {
+  padding: 12px 26px;
+  border-radius: 11px;
+  font-size: 13.5px;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+}
+
+.tang_btn_primary {
+  background: linear-gradient(96deg, var(--tang_mint), var(--tang_sky));
+  color: #052029;
+  font-weight: 700;
+}
+
+.tang_btn_primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 20px 40px -24px rgba(94, 234, 212, 0.9);
+}
+
+.tang_btn_ghost {
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: var(--tang_text_soft);
+}
+
+.tang_btn_ghost:hover {
+  border-color: rgba(94, 234, 212, 0.5);
+  color: var(--tang_mint);
+  transform: translateY(-2px);
+}
+
+/* 数据概览 */
+.tang_stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 34px;
+  padding: 18px 20px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  background: var(--tang_card);
+  backdrop-filter: blur(12px);
+}
+
+.tang_stat {
+  text-align: center;
+}
+
+.tang_stat_num {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--tang_mint);
+}
+
+.tang_stat_label {
+  margin-top: 6px;
+  color: var(--tang_text_mute);
+  font-size: 11.5px;
+  letter-spacing: 0.1em;
+}
+
+/* 区块 */
+.tang_section {
+  margin-top: 56px;
+  scroll-margin-top: 96px;
+}
+
+.tang_section_head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.tang_section_title {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+.tang_section_desc {
+  color: var(--tang_text_mute);
+  font-size: 12.5px;
+  line-height: 1.7;
+}
+
+/* 服务分类导航 */
+.tang_service_grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.tang_service_card {
+  position: relative;
+  display: block;
+  padding: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 18px;
+  background: var(--tang_card);
+  text-decoration: none;
+  color: inherit;
+  overflow: hidden;
+  transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+  animation: tang_rise 0.7s ease both;
+}
+
+.tang_service_card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(420px 200px at 100% 0%, rgba(94, 234, 212, 0.12), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.tang_service_card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(94, 234, 212, 0.45);
+  box-shadow: 0 26px 54px -34px rgba(94, 234, 212, 0.7);
+}
+
+.tang_service_card:hover::before {
+  opacity: 1;
+}
+
+.tang_service_icon {
+  position: relative;
+  width: 46px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--tang_line);
+  border-radius: 13px;
+  background: rgba(94, 234, 212, 0.08);
+  color: var(--tang_mint);
+  font-size: 23px;
+}
+
+.tang_service_name {
+  position: relative;
+  margin-top: 16px;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.tang_service_name small {
+  margin-left: 8px;
+  color: var(--tang_text_mute);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+}
+
+.tang_service_name a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.22s ease;
+}
+
+.tang_service_name a:hover {
+  color: var(--tang_mint);
+}
+
+.tang_section_more {
+  color: rgba(94, 234, 212, 0.8);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.tang_section_more:hover {
+  color: var(--tang_mint);
+}
+
+.tang_service_desc {
+  position: relative;
+  margin-top: 10px;
+  max-width: 92%;
+  color: var(--tang_text_soft);
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+.tang_service_links {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.tang_service_links a {
+  padding: 4px 12px;
+  border: 1px solid rgba(94, 234, 212, 0.22);
+  border-radius: 999px;
+  color: rgba(230, 246, 244, 0.68);
+  font-size: 11.5px;
+  text-decoration: none;
+  transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.tang_service_links a:hover {
+  color: var(--tang_mint);
+  border-color: rgba(94, 234, 212, 0.6);
+  background: rgba(94, 234, 212, 0.1);
+}
+
+/* 热门推荐 */
+.tang_product_grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.tang_product_card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 15px;
+  background: var(--tang_card);
+  transition: transform 0.26s ease, border-color 0.26s ease;
+}
+
+.tang_product_card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(94, 234, 212, 0.38);
+}
+
+.tang_product_brand {
+  color: var(--tang_text_mute);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+
+.tang_product_name {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.tang_product_price {
+  margin-top: auto;
+  color: var(--tang_mint);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.tang_product_price small {
+  margin-left: 4px;
+  color: var(--tang_text_mute);
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.tang_state {
+  grid-column: 1 / -1;
+  padding: 28px 18px;
+  border: 1px dashed rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  color: var(--tang_text_mute);
+  font-size: 13px;
+  text-align: center;
+}
+
+/* 常见问题 */
+.tang_faq {
+  display: grid;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.tang_faq_item {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  background: var(--tang_card);
+  overflow: hidden;
+}
+
+.tang_faq_question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  padding: 16px 20px;
+  border: 0;
+  background: transparent;
+  color: var(--tang_text);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.tang_faq_question::after {
+  content: "+";
+  flex: 0 0 auto;
+  color: var(--tang_mint);
+  font-size: 17px;
+  transition: transform 0.25s ease;
+}
+
+.tang_faq_item[data-open="true"] .tang_faq_question::after {
+  transform: rotate(45deg);
+}
+
+.tang_faq_answer {
+  max-height: 0;
+  overflow: hidden;
+  color: var(--tang_text_soft);
+  font-size: 13px;
+  line-height: 1.85;
+  transition: max-height 0.3s ease, padding 0.3s ease;
+}
+
+.tang_faq_item[data-open="true"] .tang_faq_answer {
+  max-height: 260px;
+  padding: 0 20px 16px;
+}
+
+/* 页脚 */
+.tang_site_footer {
+  position: relative;
+  z-index: 1;
+  width: min(1120px, calc(100% - 48px));
+  margin: 20px auto 0;
+  padding: 26px 0 34px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  color: var(--tang_text_mute);
+  font-size: 12px;
+  letter-spacing: 0.05em;
+}
+
+.tang_footer_row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.tang_footer_links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.tang_footer_links a {
+  color: var(--tang_text_soft);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.tang_footer_links a:hover {
+  color: var(--tang_mint);
+}
+
+/* 返回顶部 */
+.tang_back_top {
+  position: fixed;
+  right: 26px;
+  bottom: 26px;
+  z-index: 15;
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(94, 234, 212, 0.35);
+  border-radius: 12px;
+  background: rgba(4, 13, 20, 0.75);
+  color: var(--tang_mint);
+  font-size: 16px;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
+}
+
+.tang_back_top[data-show="true"] {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+@media (max-width: 960px) {
+  .tang_product_grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .tang_header_nav {
+    display: none;
+  }
+
+  .tang_main {
+    width: calc(100% - 28px);
+    padding-top: 100px;
+  }
+
+  .tang_service_grid {
+    grid-template-columns: 1fr;
+  }
+
+  .tang_stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 18px;
+  }
+
+  .tang_site_footer {
+    width: calc(100% - 28px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tang_aurora,
+  .tang_hero,
+  .tang_service_card {
+    animation: none;
+  }
+}
+
+/* ==================== 数据库连接页样式 ==================== */
+
+\.tang_db_main {
+  position: relative;
+  z-index: 1;
+  width: min(720px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: clamp(32px, 7vh, 76px) 0 40px;
+}
+
+.tang_back {
+  display: inline-block;
+  margin-bottom: 28px;
+  padding: 8px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--tang_text_soft);
+  font-size: 13px;
+  text-decoration: none;
+  transition: color 0.24s ease, border-color 0.24s ease, transform 0.24s ease;
+}
+
+.tang_back:hover {
+  color: var(--tang_mint);
+  border-color: rgba(94, 234, 212, 0.45);
+  transform: translateX(-3px);
+}
+
+.tang_db_header {
+  text-align: center;
+  animation: tang_rise 0.7s ease both;
+}
+
+.tang_db_header .tang_badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 16px;
+  border: 1px solid var(--tang_line);
+  border-radius: 999px;
+  background: rgba(94, 234, 212, 0.07);
+  color: var(--tang_mint);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  backdrop-filter: blur(6px);
+}
+
+.tang_badge_dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--tang_mint);
+  box-shadow: 0 0 0 0 rgba(94, 234, 212, 0.6);
+  animation: tang_pulse 2.2s ease-out infinite;
+}
+
+@keyframes tang_pulse {
+  0% { box-shadow: 0 0 0 0 rgba(94, 234, 212, 0.6); }
+  70% { box-shadow: 0 0 0 10px rgba(94, 234, 212, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(94, 234, 212, 0); }
+}
+
+.tang_db_title {
+  margin-top: 22px;
+  font-size: clamp(28px, 5vw, 42px);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.tang_db_title_accent {
+  background: linear-gradient(96deg, var(--tang_mint) 10%, var(--tang_sky) 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.tang_db_subtitle {
+  margin-top: 14px;
+  color: var(--tang_text_soft);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* 表单卡片 */
+.tang_db_card {
+  margin-top: 34px;
+  padding: clamp(22px, 4vw, 34px);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 20px;
+  background: var(--tang_card);
+  box-shadow: 0 30px 70px -50px rgba(0, 0, 0, 0.9);
+  backdrop-filter: blur(14px);
+  animation: tang_rise 0.7s ease 0.1s both;
+}
+
+.tang_db_card_title {
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: rgba(230, 246, 244, 0.85);
+}
+
+.tang_db_form {
+  margin-top: 22px;
+}
+
+.tang_db_form .tang_field {
+  margin-bottom: 18px;
+}
+
+.tang_db_form .tang_field_label {
+  display: block;
+  margin-bottom: 8px;
+  color: rgba(230, 246, 244, 0.66);
+  font-size: 13px;
+  letter-spacing: 0.1em;
+}
+
+.tang_field_input {
+  width: 100%;
+  padding: 13px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  background: rgba(4, 14, 20, 0.55);
+  color: var(--tang_text);
+  font-family: inherit;
+  font-size: 14.5px;
+  letter-spacing: 0.04em;
+  outline: none;
+  transition: border-color 0.24s ease, box-shadow 0.24s ease, background 0.24s ease;
+}
+
+.tang_field_input::placeholder {
+  color: rgba(230, 246, 244, 0.3);
+}
+
+.tang_field_input:focus {
+  border-color: rgba(94, 234, 212, 0.6);
+  background: rgba(4, 14, 20, 0.75);
+  box-shadow: 0 0 0 3px rgba(94, 234, 212, 0.12);
+}
+
+.tang_db_hint {
+  margin: 4px 0 22px;
+  color: rgba(230, 246, 244, 0.4);
+  font-size: 12.5px;
+  line-height: 1.7;
+}
+
+.tang_db_hint code {
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: rgba(94, 234, 212, 0.1);
+  color: rgba(94, 234, 212, 0.9);
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 12px;
+}
+
+.tang_db_submit {
+  width: 100%;
+  padding: 14px 20px;
+  border: 0;
+  border-radius: 12px;
+  background: linear-gradient(96deg, var(--tang_mint), var(--tang_sky));
+  color: #052029;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, opacity 0.22s ease;
+}
+
+.tang_db_submit:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 36px -20px rgba(94, 234, 212, 0.85);
+}
+
+.tang_db_submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* 结果提示 */
+.tang_db_result {
+  margin-top: 24px;
+  padding: 18px 20px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  background: rgba(4, 14, 20, 0.5);
+  animation: tang_fade 0.32s ease both;
+}
+
+.tang_db_result[data-state="success"] {
+  border-color: rgba(74, 222, 128, 0.45);
+  background: rgba(74, 222, 128, 0.07);
+}
+
+.tang_db_result[data-state="error"] {
+  border-color: rgba(251, 113, 133, 0.45);
+  background: rgba(251, 113, 133, 0.07);
+}
+
+.tang_db_result_head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.tang_db_result_icon {
+  flex: 0 0 24px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  color: #052029;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 24px;
+  text-align: center;
+}
+
+.tang_db_result[data-state="success"] .tang_db_result_icon {
+  background: var(--tang_success);
+}
+
+.tang_db_result[data-state="error"] .tang_db_result_icon {
+  background: var(--tang_error);
+}
+
+.tang_db_result_title {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.tang_db_result[data-state="success"] .tang_db_result_title {
+  color: var(--tang_success);
+}
+
+.tang_db_result[data-state="error"] .tang_db_result_title {
+  color: var(--tang_error);
+}
+
+.tang_db_result_msg {
+  margin-top: 6px;
+  color: var(--tang_text_soft);
+  font-size: 13.5px;
+  line-height: 1.6;
+  word-break: break-all;
+}
+
+.tang_db_detail {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 10px 18px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px dashed rgba(255, 255, 255, 0.1);
+}
+
+.tang_db_detail:empty {
+  display: none;
+}
+
+.tang_db_detail_item {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13px;
+}
+
+.tang_db_detail_item dt {
+  color: rgba(230, 246, 244, 0.45);
+  letter-spacing: 0.06em;
+}
+
+.tang_db_detail_item dd {
+  color: rgba(230, 246, 244, 0.9);
+  font-weight: 600;
+  word-break: break-all;
+  text-align: right;
+}
+
+@keyframes tang_fade {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.tang_db_main .tang_footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 44px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  color: rgba(230, 246, 244, 0.38);
+  font-size: 12.5px;
+  letter-spacing: 0.06em;
+}
+
+@media (max-width: 560px) {
+  .tang_db_main {
+    width: calc(100% - 28px);
+    padding-top: 28px;
+  }
+
+  .tang_db_main .tang_footer {
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tang_aurora,
+  .tang_badge_dot,
+  .tang_db_header,
+  .tang_db_card {
+    animation: none;
+  }
+}
