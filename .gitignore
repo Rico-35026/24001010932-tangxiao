@@ -25,3 +25,13 @@ Thumbs.db
 # 构建产物与缓存
 dist/
 .cache/
+# Trae 工作区自动产物
+.trae-html-share-packages/
+
+# 报告截图（仅本地使用）
+*.png
+backend/*.png
+
+# 报告文档（仅本地使用）
+*.docx
+*.doc
