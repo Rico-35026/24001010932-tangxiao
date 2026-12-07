@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<!--
+姓名：唐笑（tangxiao） | 学号：24001010932 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>搜索商品 | 宠物医疗平台</title>
+  <link rel="stylesheet" href="./css/tangxiao.css">
+</head>
+<body>
+  <canvas id="tang_canvas" class="tang_canvas"></canvas>
+  <div class="tang_aurora tang_aurora_left"></div>
+  <div class="tang_aurora tang_aurora_right"></div>
+
+  <main class="tang_page">
+    <nav class="tang_crumb">
+      <a href="./index.html">首页</a>
+      <span class="tang_crumb_sep">/</span>
+      <a href="./list.html">商品列表</a>
+      <span class="tang_crumb_sep">/</span>
+      <span class="tang_crumb_current">搜索</span>
+    </nav>
+
+    <header class="tang_page_head">
+      <span class="tang_page_icon"><i class="tang_iconfont tang_icon_pet"></i></span>
+      <div>
+        <h1 class="tang_page_title">搜索商品</h1>
+        <p class="tang_page_desc">按商品名称、品牌或描述关键词检索，支持分页查看结果</p>
+      </div>
+    </header>
+
+    <section class="tang_section">
+      <form class="tang_filter" action="./search.html" method="get">
+        <input class="tang_filter_input" id="tang_search_input" type="search" name="keyword"
+               placeholder="例如：猫粮、牵引绳、玩具" value="">
+        <button class="tang_filter_btn" type="submit">开始搜索</button>
+      </form>
+
+      <p class="tang_section_tip" id="tang_search_summary"></p>
+      <div class="tang_grid" id="tang_search_grid"></div>
+      <nav class="tang_pager" id="tang_search_pager"></nav>
+    </section>
+
+    <footer class="tang_footer">
+      <span>宠物医疗平台 · Node.js + Express + MySQL</span>
+      <span>唐笑 · 24001010932</span>
+    </footer>
+  </main>
+
+  <script src="./js/tang_canvas.js"></script>
+  <script src="./js/tang_page_common.js"></script>
+  <script src="./js/tang_search.js"></script>
+</body>
+</html>

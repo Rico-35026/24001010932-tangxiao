@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<!--
+姓名：唐笑（tangxiao） | 学号：24001010932 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>商品列表 | 宠物医疗平台</title>
+  <link rel="stylesheet" href="./css/tangxiao.css">
+</head>
+<body>
+  <canvas id="tang_canvas" class="tang_canvas"></canvas>
+  <div class="tang_aurora tang_aurora_left"></div>
+  <div class="tang_aurora tang_aurora_right"></div>
+
+  <main class="tang_page">
+    <nav class="tang_crumb">
+      <a href="./index.html">首页</a>
+      <span class="tang_crumb_sep">/</span>
+      <span class="tang_crumb_current">商品列表</span>
+    </nav>
+
+    <header class="tang_page_head">
+      <span class="tang_page_icon"><i class="tang_iconfont tang_icon_outfit"></i></span>
+      <div>
+        <h1 class="tang_page_title">全部商品</h1>
+        <p class="tang_page_desc">服装、玩具、零食与药品统一列表，支持分类筛选与分页浏览</p>
+      </div>
+    </header>
+
+    <section class="tang_section">
+      <div class="tang_filter" id="tang_list_filter">
+        <a class="tang_filter_link" data-type="" href="./list.html">全部</a>
+        <a class="tang_filter_link" data-type="clothing" href="./list.html?type=clothing">宠物服装</a>
+        <a class="tang_filter_link" data-type="toy" href="./list.html?type=toy">宠物玩具</a>
+        <a class="tang_filter_link" data-type="snack" href="./list.html?type=snack">宠物零食</a>
+        <a class="tang_filter_link" data-type="medicine" href="./list.html?type=medicine">宠物药品</a>
+        <form class="tang_filter_search" action="./search.html" method="get">
+          <input class="tang_filter_input" type="search" name="keyword" placeholder="搜索商品名称 / 品牌">
+          <button class="tang_filter_btn" type="submit">搜索</button>
+        </form>
+      </div>
+
+      <div class="tang_grid" id="tang_list_grid"></div>
+      <nav class="tang_pager" id="tang_list_pager"></nav>
+    </section>
+
+    <footer class="tang_footer">
+      <span>宠物医疗平台 · Node.js + Express + MySQL</span>
+      <span>唐笑 · 24001010932</span>
+    </footer>
+  </main>
+
+  <script src="./js/tang_canvas.js"></script>
+  <script src="./js/tang_page_common.js"></script>
+  <script src="./js/tang_list.js"></script>
+</body>
+</html>

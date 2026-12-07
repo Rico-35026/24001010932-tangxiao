@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<!--
+姓名：唐笑（tangxiao） | 学号：24001010932 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>个人中心 | 宠物医疗平台</title>
+  <link rel="stylesheet" href="./css/tangxiao.css">
+</head>
+<body>
+  <canvas id="tang_canvas" class="tang_canvas"></canvas>
+  <div class="tang_aurora tang_aurora_left"></div>
+  <div class="tang_aurora tang_aurora_right"></div>
+
+  <main class="tang_page">
+    <nav class="tang_crumb">
+      <a href="./index.html">首页</a>
+      <span class="tang_crumb_sep">/</span>
+      <span class="tang_crumb_current">个人中心</span>
+    </nav>
+
+    <header class="tang_page_head">
+      <span class="tang_page_icon"><i class="tang_iconfont tang_icon_pet"></i></span>
+      <div>
+        <h1 class="tang_page_title">个人中心</h1>
+        <p class="tang_page_desc">查看账号资料、修改联系方式并查看与手机号关联的预约记录</p>
+      </div>
+    </header>
+
+    <section class="tang_section" id="tang_profile_box"></section>
+
+    <footer class="tang_footer">
+      <span>宠物医疗平台 · Node.js + Express + MySQL</span>
+      <span>唐笑 · 24001010932</span>
+    </footer>
+  </main>
+
+  <script src="./js/tang_canvas.js"></script>
+  <script src="./js/tang_page_common.js"></script>
+  <script src="./js/tang_profile.js"></script>
+</body>
+</html>

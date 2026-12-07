@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<!--
+姓名：唐笑（tangxiao） | 学号：24001010932 | 时间：2026-12-03 | 大模型：GLM-5.3-Flash
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>用户登录 | 宠物医疗平台</title>
+  <link rel="stylesheet" href="./css/tangxiao.css">
+</head>
+<body>
+  <canvas id="tang_canvas" class="tang_canvas"></canvas>
+  <div class="tang_aurora tang_aurora_left"></div>
+  <div class="tang_aurora tang_aurora_right"></div>
+
+  <main class="tang_page">
+    <nav class="tang_crumb">
+      <a href="./index.html">首页</a>
+      <span class="tang_crumb_sep">/</span>
+      <span class="tang_crumb_current">用户登录</span>
+    </nav>
+
+    <header class="tang_page_head">
+      <span class="tang_page_icon"><i class="tang_iconfont tang_icon_pet"></i></span>
+      <div>
+        <h1 class="tang_page_title">用户登录</h1>
+        <p class="tang_page_desc">登录后可查看个人资料与预约记录，登录态由服务端令牌保持 7 天</p>
+      </div>
+    </header>
+
+    <section class="tang_auth_wrap">
+      <div class="tang_auth_card">
+        <h2 class="tang_auth_title">欢迎回来</h2>
+        <p class="tang_auth_sub">请使用注册时的用户名或手机号登录</p>
+
+        <form class="tang_form" id="tang_login_form">
+          <div class="tang_field">
+            <label class="tang_field_label" for="tang_login_account">账号</label>
+            <input class="tang_input" id="tang_login_account" type="text" placeholder="用户名 / 手机号" autocomplete="username" required>
+          </div>
+          <div class="tang_field">
+            <label class="tang_field_label" for="tang_login_password">密码</label>
+            <input class="tang_input" id="tang_login_password" type="password" placeholder="请输入密码" autocomplete="current-password" required>
+          </div>
+          <button class="tang_submit" id="tang_login_submit" type="submit">登 录</button>
+          <button class="tang_btn tang_btn_ghost" id="tang_login_admin" type="button" style="width:100%;margin-top:10px">以管理员身份登录</button>
+          <div class="tang_notice" id="tang_login_notice" hidden></div>
+        </form>
+
+        <div class="tang_auth_tip">
+          管理员账号：GLY123 / 123456<br>
+          演示账号：tangxiao / Tang123456（管理员）<br>
+          普通账号：tang_xiao / Tang123456
+        </div>
+
+        <p class="tang_auth_foot">还没有账号？<a href="./register.html">立即注册</a></p>
+      </div>
+    </section>
+
+    <footer class="tang_footer">
+      <span>宠物医疗平台 · Node.js + Express + MySQL</span>
+      <span>唐笑 · 24001010932</span>
+    </footer>
+  </main>
+
+  <script src="./js/tang_canvas.js"></script>
+  <script src="./js/tang_page_common.js"></script>
+  <script src="./js/tang_login.js"></script>
+</body>
+</html>

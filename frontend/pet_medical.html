@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<!--
+姓名：唐笑（tangxiao） | 学号：24001010932 | 时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>宠物医疗 | 宠物医疗平台</title>
+  <link rel="stylesheet" href="./css/tangxiao.css">
+</head>
+<body>
+  <canvas id="tang_canvas" class="tang_canvas"></canvas>
+  <div class="tang_aurora tang_aurora_left"></div>
+  <div class="tang_aurora tang_aurora_right"></div>
+
+  <main class="tang_page">
+    <nav class="tang_crumb">
+      <a href="./index.html">首页</a>
+      <span class="tang_crumb_sep">/</span>
+      <span class="tang_crumb_current">宠物医疗</span>
+    </nav>
+
+    <header class="tang_page_head">
+      <span class="tang_page_icon"><i class="tang_iconfont tang_icon_medical"></i></span>
+      <div>
+        <h1 class="tang_page_title">宠物医疗</h1>
+        <p class="tang_page_desc">在线预约门诊，查看常用药品，让爱宠及时得到专业照护</p>
+      </div>
+    </header>
+
+    <section class="tang_section">
+      <h2 class="tang_section_title">医疗服务</h2>
+      <div class="tang_links">
+        <a class="tang_link_card" href="./medical_appointment.html">
+          <span class="tang_link_icon"><i class="tang_iconfont tang_icon_medical"></i></span>
+          <span>
+            <span class="tang_link_name">看病预约</span>
+            <span class="tang_link_desc">选择科室与日期，提交后即可到院就诊</span>
+          </span>
+          <span class="tang_link_arrow">→</span>
+        </a>
+        <a class="tang_link_card" href="./medical_medicine.html">
+          <span class="tang_link_icon"><i class="tang_iconfont tang_icon_medicine"></i></span>
+          <span>
+            <span class="tang_link_name">宠物药品</span>
+            <span class="tang_link_desc">驱虫、肠胃、皮肤与耳眼护理用药</span>
+          </span>
+          <span class="tang_link_arrow">→</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="tang_section">
+      <h2 class="tang_section_title">门诊科室</h2>
+      <p class="tang_section_tip">院内设有 6 个专科门诊，可按症状选择对应科室预约</p>
+      <div class="tang_grid">
+        <article class="tang_card">
+          <h3 class="tang_card_name">内科</h3>
+          <p class="tang_card_desc">食欲不振、呕吐腹泻、发热等内科疾病诊疗</p>
+        </article>
+        <article class="tang_card">
+          <h3 class="tang_card_name">外科</h3>
+          <p class="tang_card_desc">外伤处理、骨科与绝育等外科手术</p>
+        </article>
+        <article class="tang_card">
+          <h3 class="tang_card_name">皮肤科</h3>
+          <p class="tang_card_desc">脱毛、瘙痒、真菌与过敏等皮肤问题</p>
+        </article>
+        <article class="tang_card">
+          <h3 class="tang_card_name">口腔科</h3>
+          <p class="tang_card_desc">牙结石清理、口臭与牙龈炎症治疗</p>
+        </article>
+        <article class="tang_card">
+          <h3 class="tang_card_name">影像科</h3>
+          <p class="tang_card_desc">X 光与超声检查，评估骨骼与内脏状况</p>
+        </article>
+        <article class="tang_card">
+          <h3 class="tang_card_name">眼科</h3>
+          <p class="tang_card_desc">眼部分泌物、结膜炎与泪痕护理</p>
+        </article>
+      </div>
+    </section>
+
+    <footer class="tang_footer">
+      <span>宠物医疗平台 · Node.js + Express + MySQL</span>
+      <span>唐笑 · 24001010932</span>
+    </footer>
+  </main>
+
+  <script src="./js/tang_canvas.js"></script>
+  <script src="./js/tang_page_common.js"></script>
+</body>
+</html>

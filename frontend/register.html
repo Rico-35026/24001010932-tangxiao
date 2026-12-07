@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<!--
+姓名：唐笑（tangxiao） | 学号：24001010932 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>用户注册 | 宠物医疗平台</title>
+  <link rel="stylesheet" href="./css/tangxiao.css">
+</head>
+<body>
+  <canvas id="tang_canvas" class="tang_canvas"></canvas>
+  <div class="tang_aurora tang_aurora_left"></div>
+  <div class="tang_aurora tang_aurora_right"></div>
+
+  <main class="tang_page">
+    <nav class="tang_crumb">
+      <a href="./index.html">首页</a>
+      <span class="tang_crumb_sep">/</span>
+      <span class="tang_crumb_current">用户注册</span>
+    </nav>
+
+    <header class="tang_page_head">
+      <span class="tang_page_icon"><i class="tang_iconfont tang_icon_pet"></i></span>
+      <div>
+        <h1 class="tang_page_title">用户注册</h1>
+        <p class="tang_page_desc">注册后即可登录查看个人资料，密码使用 scrypt 加盐哈希存储</p>
+      </div>
+    </header>
+
+    <section class="tang_auth_wrap">
+      <div class="tang_auth_card">
+        <h2 class="tang_auth_title">创建新账号</h2>
+        <p class="tang_auth_sub">用户名与手机号均不可重复</p>
+
+        <form class="tang_form" id="tang_register_form">
+          <div class="tang_field">
+            <label class="tang_field_label" for="tang_register_username">用户名</label>
+            <input class="tang_input" id="tang_register_username" type="text" placeholder="3-20 位字母、数字或下划线" autocomplete="username" required>
+          </div>
+          <div class="tang_field">
+            <label class="tang_field_label" for="tang_register_phone">手机号</label>
+            <input class="tang_input" id="tang_register_phone" type="tel" placeholder="请输入 11 位手机号" maxlength="11" required>
+          </div>
+          <div class="tang_field">
+            <label class="tang_field_label" for="tang_register_nickname">昵称</label>
+            <input class="tang_input" id="tang_register_nickname" type="text" placeholder="选填，默认与用户名相同" maxlength="30">
+          </div>
+          <div class="tang_field">
+            <label class="tang_field_label" for="tang_register_password">密码</label>
+            <input class="tang_input" id="tang_register_password" type="password" placeholder="6-32 位密码" autocomplete="new-password" required>
+          </div>
+          <div class="tang_field">
+            <label class="tang_field_label" for="tang_register_confirm">确认密码</label>
+            <input class="tang_input" id="tang_register_confirm" type="password" placeholder="请再次输入密码" autocomplete="new-password" required>
+          </div>
+          <button class="tang_submit" id="tang_register_submit" type="submit">注 册</button>
+          <div class="tang_notice" id="tang_register_notice" hidden></div>
+        </form>
+
+        <p class="tang_auth_foot">已有账号？<a href="./login.html">返回登录</a></p>
+      </div>
+    </section>
+
+    <footer class="tang_footer">
+      <span>宠物医疗平台 · Node.js + Express + MySQL</span>
+      <span>唐笑 · 24001010932</span>
+    </footer>
+  </main>
+
+  <script src="./js/tang_canvas.js"></script>
+  <script src="./js/tang_page_common.js"></script>
+  <script src="./js/tang_register.js"></script>
+</body>
+</html>

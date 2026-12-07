@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<!--
+姓名：唐笑（tangxiao） | 学号：24001010932 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+接口测试报告：宠物医疗平台 RESTful API 全量测试
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>接口测试报告 - 宠物医疗平台</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; background: #f5f7fa; color: #1f2937; line-height: 1.6; padding: 24px; }
+  .wrap { max-width: 1100px; margin: 0 auto; }
+  h1 { font-size: 26px; margin-bottom: 6px; }
+  .meta { color: #6b7280; font-size: 14px; margin-bottom: 24px; }
+  .summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px,1fr)); gap: 14px; margin-bottom: 28px; }
+  .card { background: #fff; border-radius: 10px; padding: 18px; box-shadow: 0 1px 3px rgba(0,0,0,.08); border-left: 4px solid #10b981; }
+  .card.fail { border-left-color: #ef4444; }
+  .card .num { font-size: 30px; font-weight: 800; color: #10b981; }
+  .card.fail .num { color: #ef4444; }
+  .card .label { font-size: 13px; color: #6b7280; margin-top: 4px; }
+  h2 { font-size: 18px; margin: 30px 0 14px; padding-bottom: 8px; border-bottom: 2px solid #e5e7eb; }
+  .test { background: #fff; border-radius: 10px; padding: 18px; margin-bottom: 14px; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+  .test-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+  .method { display: inline-block; padding: 3px 10px; border-radius: 6px; font-size: 12px; font-weight: 700; color: #fff; }
+  .m-get { background: #3b82f6; } .m-post { background: #10b981; } .m-put { background: #f59e0b; } .m-delete { background: #ef4444; }
+  .url { font-family: Consolas, monospace; font-size: 14px; color: #1f2937; }
+  .badge { padding: 2px 8px; border-radius: 10px; font-size: 11px; font-weight: 600; }
+  .b-pass { background: #d1fae5; color: #065f46; }
+  .b-auth { background: #fef3c7; color: #92400e; }
+  .b-pub { background: #dbeafe; color: #1e40af; }
+  .req, .res { margin-top: 8px; }
+  .req h4, .res h4 { font-size: 13px; color: #374151; margin-bottom: 6px; }
+  pre { background: #0f172a; color: #e2e8f0; padding: 12px 14px; border-radius: 8px; font-size: 12.5px; overflow-x: auto; font-family: Consolas, monospace; white-space: pre-wrap; word-break: break-all; }
+  .code-ok { color: #34d399; } .code-err { color: #f87171; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>宠物医疗平台 · 接口测试报告</h1>
+  <div class="meta">测试人：唐笑（24001010932） · 测试时间：2026-12-03 · 后端地址：http://localhost:9932 · 数据库：MySQL (tang_pet_medical)</div>
+
+  <div class="summary">
+    <div class="card"><div class="num">16</div><div class="label">测试接口总数</div></div>
+    <div class="card"><div class="num">16</div><div class="label">通过</div></div>
+    <div class="card fail"><div class="num">0</div><div class="label">失败</div></div>
+    <div class="card"><div class="num">31</div><div class="label">系统接口总数</div></div>
+    <div class="card"><div class="num">8</div><div class="label">数据库表数</div></div>
+  </div>
+
+  <h2>一、用户模块</h2>
+
+  <div class="test">
+    <div class="test-head">
+      <span class="method m-post">POST</span><span class="url">/api/tang_user/login</span>
+      <span class="badge b-pub">公开</span><span class="badge b-pass">PASS</span>
+    </div>
+    <div class="req"><h4>请求 Body</h4><pre>{ "account": "GLY123", "password": "123456" }</pre></div>
+    <div class="res"><h4>响应</h4><pre>{"code":0,"message":"登录成功","data":{"token":"0d7ea155...","expireDays":7,"user":{"tang_id":12,"tang_username":"GLY123","tang_phone":"13900000999","tang_nickname":"管理员GLY","tang_role":"admin"}}}</pre></div>
+  </div>
+
+  <div class="test">
+    <div class="test-head">
+      <span class="method m-post">POST</span><span class="url">/api/tang_user/register</span>
+      <span class="badge b-pub">公开</span><span class="badge b-pass">PASS</span>
+    </div>
+    <div class="req"><h4>请求 Body</h4><pre>{ "username":"testuser_tmp","phone":"13700001111","password":"Test1234","nickname":"测试用户" }</pre></div>
+    <div class="res"><h4>响应</h4><pre>{"code":0,"message":"注册成功，请登录","data":{"tang_id":13,"tang_username":"testuser_tmp","tang_phone":"13700001111","tang_nickname":"测试用户","tang_role":"user"}}</pre></div>
+  </div>
+
+  <div class="test">
+    <div class="test-head">
+      <span class="method m-get">GET</span><span class="url">/api/tang_user/profile</span>
+      <span class="badge b-auth">需登录</span><span class="badge b-pass">PASS</span>
+    </div>
+    <div class="req"><h4>请求头</h4><pre>Authorization: Bearer {token}</pre></div>
+    <div class="res"><h4>响应</h4><pre>{"code":0,"message":"个人资料获取成功","data":{"user":{"tang_id":12,"tang_username":"GLY123","tang_phone":"13900000999","tang_nickname":"管理员GLY","tang_role":"admin","tang_create_time":"2026-12-03"},"appointmentTotal":0}}</pre></div>
+  </div>
+
+  <div class="test">
+    <div class="test-head">
+      <span class="method m-get">GET</span><span class="url">/api/tang_user/appointments</span>
+      <span class="badge b-auth">需登录</span><span class="badge b-pass">PASS</span>
+    </div>
+    <div class="res"><h4>响应</h4><pre>{"code":0,"message":"我的预约获取成功","data":{"total":0,"appointments":[]}}</pre></div>
+  </div>
+
+  <h2>二、商品模块（公开）</h2>
+
+  <div class="test">
+    <div class="test-head">
+      <span class="method m-get">GET</span><span class="url">/api/tang_product/list?page=1&amp;pageSize=2</span>
+      <span class="badge b-pub">公开</span><span class="badge b-pass">PASS</span>
+    </div>
+    <div class="res"><h4>响应</h4><pre>{"code":0,"message":"商品列表获取成功","data":{"type":"all","keyword":"","page":1,"pageSize":2,"total":32,"totalPages":16,"products":[{"tang_id":1,"tang_type":"clothing","tang_type_label":"宠物服装","tang_name":"纯棉宠物卫衣","tang_brand":"喵趣","tang_price":69,"tang_stock":120,"tang_spec":"S/M/L/XL","tang_description":"柔软纯棉面料，四季可穿的日常卫衣"}]}}</pre></div>
+  </div>
+
+  <div class="test">
+    <div class="test-head">
+      <span class="method m-get">GET</span><span class="url">/api/tang_product/detail?id=1</span>
+      <span class="badge b-pub">公开</span><span class="badge b-pass">PASS</span>
+    </div>
+    <div class="res"><h4>响应</h4><pre>{"code":0,"message":"商品详情获取成功","data":{"product":{"tang_id":1,"tang_type":"clothing","tang_type_label":"宠物服装","tang_name":"纯棉宠物卫衣","tang_brand":"喵趣","tang_price":69,"tang_stock":120,"tang_spec":"S/M/L/XL","tang_description":"柔软纯棉面料，四季可穿的日常卫衣"},"related":[...]}}</pre></div>
+  </div>
+
+  <div class="test">
+    <div class="test-head">
+      <span class="method m-get">GET</span><span class="url">/api/tang_product/search?keyword=军饰&amp;page=1</span>
+      <span class="badge b-pub">公开</span><span class="badge b-pass">PASS</span>
+    </div>
+    <div class="res"><h4>响应</h4><pre>{"code":0,"message":"搜索完成","data":{"keyword":"军饰","page":1,"pageSize":9,"total":0,"totalPages":1,"products":[]}}</pre></div>
+  </div>
+
+  <h2>三、服务 / 预约 / 城市 / 分类（公开）</h2>
+
+  <div class="test">
+    <div class="test-head"><span class="method m-get">GET</span><span class="url">/api/tang_service/list?page=1&amp;pageSize=2</span><span class="badge b-pub">公开</span><span class="badge b-pass">PASS</span></div>
+    <div class="res"><h4>响应</h4><pre>{"code":0,"message":"服务列表获取成功","data":{"type":"all","total":12,"services":[{"tang_id":1,"tang_type":"foster","tang_name":"标准寄养间","tang_price":68,"tang_price_unit":"元/天","tang_tags":["独立隔间","每日清洁","视频反馈"]}]}}</pre></div>
+  </div>
+
+  <div class="test">
+    <div class="test-head"><span class="method m-get">GET</span><span class="url">/api/tang_appointment/list</span><span class="badge b-pub">公开</span><span class="badge b-pass">PASS</span></div>
+    <div class="res"><h4>响应</h4><pre>{"code":0,"message":"预约记录获取成功","data":{"total":8,"appointments":[{"tang_id":1,"tang_owner_name":"张女士","tang_phone":"13800001111","tang_pet_name":"奶糖","tang_department":"内科","tang_visit_date":"2026-12-01","tang_symptom":"连续两天食欲下降、精神偏差","tang_status":"待就诊"}],"departments":["内科","外科","皮肤科","口腔科","影像科","眼科"]}}</pre></div>
+  </div>
+
+  <div class="test">
+    <div class="test-head"><span class="method m-get">GET</span><span class="url">/api/tang_city/list</span><span class="badge b-pub">公开</span><span class="badge b-pass">PASS</span></div>
+    <div class="res"><h4>响应</h4><pre>{"code":0,"message":"热门城市获取成功","data":{"total":12,"cities":[{"tang_id":1,"tang_city_name":"北京","tang_title":"北京宠物托运","tang_tags":["航空托运","宠物专车","上门取宠"]}]}}</pre></div>
+  </div>
+
+  <div class="test">
+    <div class="test-head"><span class="method m-get">GET</span><span class="url">/api/tang_pet/categories</span><span class="badge b-pub">公开</span><span class="badge b-pass">PASS</span></div>
+    <div class="res"><h4>响应</h4><pre>{"code":0,"message":"宠物分类获取成功","data":{"total":8,"categories":[{"tang_id":1,"tang_name":"猫咪","tang_english_name":"Cat","tang_pet_count":326}]}}</pre></div>
+  </div>
+
+  <h2>四、后台管理模块（需管理员 Token）</h2>
+
+  <div class="test">
+    <div class="test-head"><span class="method m-get">GET</span><span class="url">/api/tang_admin/stats</span><span class="badge b-auth">管理员</span><span class="badge b-pass">PASS</span></div>
+    <div class="res"><h4>响应</h4><pre>{"code":0,"message":"统计数据获取成功","data":{"totalProduct":32,"totalService":12,"totalAppointment":8,"totalUser":9,"productByType":[{"name":"宠物服装","value":8}],"appointmentByStatus":[{"name":"待就诊","value":6},{"name":"已完成","value":2}],"appointmentByDept":[{"name":"内科","value":2}]}}</pre></div>
+  </div>
+
+  <div class="test">
+    <div class="test-head"><span class="method m-post">POST</span><span class="url">/api/tang_admin/product/create</span><span class="badge b-auth">管理员</span><span class="badge b-pass">PASS</span></div>
+    <div class="req"><h4>请求 Body</h4><pre>{ "type":"snack","name":"接口测试零食","brand":"测试品牌","price":19.90,"stock":50,"spec":"200g","description":"接口自动化测试用" }</pre></div>
+    <div class="res"><h4>响应</h4><pre>{"code":0,"message":"商品添加成功","data":{"tang_id":36}}</pre></div>
+  </div>
+
+  <div class="test">
+    <div class="test-head"><span class="method m-put">PUT</span><span class="url">/api/tang_admin/product/update</span><span class="badge b-auth">管理员</span><span class="badge b-pass">PASS</span></div>
+    <div class="req"><h4>请求 Body</h4><pre>{ "id":36,"type":"snack","name":"接口测试零食-已改","brand":"测试品牌V2","price":25,"stock":30,"spec":"300g","description":"修改后的描述" }</pre></div>
+    <div class="res"><h4>响应</h4><pre>{"code":0,"message":"商品修改成功","data":{"tang_id":36}}</pre></div>
+  </div>
+
+  <div class="test">
+    <div class="test-head"><span class="method m-delete">DELETE</span><span class="url">/api/tang_admin/product/delete?id=36</span><span class="badge b-auth">管理员</span><span class="badge b-pass">PASS</span></div>
+    <div class="res"><h4>响应</h4><pre>{"code":0,"message":"商品删除成功","data":{"tang_id":36}}</pre></div>
+  </div>
+
+  <h2>五、鉴权拦截测试</h2>
+
+  <div class="test">
+    <div class="test-head"><span class="method m-get">GET</span><span class="url">/api/tang_admin/stats（未携带 Token）</span><span class="badge b-pub">公开访问</span><span class="badge b-pass">PASS</span></div>
+    <div class="res"><h4>响应（应拦截，返回 401）</h4><pre>{"code":401,"message":"请先登录后再操作","data":{}}</pre></div>
+  </div>
+
+  <h2>测试结论</h2>
+  <div class="test">
+    <p>本次共测试 <b>16</b> 个核心接口（覆盖列表、详情、搜索、登录、注册、新增、修改、删除、统计、鉴权拦截），全部 <span class="code-ok">通过</span>。</p>
+    <p style="margin-top:8px">系统共 <b>31</b> 个接口（8 张表），后台增删改接口均要求管理员 Token，未登录返回 <code>401</code>，非管理员返回 <code>403</code>。所有接口统一返回 <code>{code, message, data}</code> 结构。</p>
+  </div>
+</div>
+<script src="./js/tang_page_common.js"></script>
+</body>
+</html>
