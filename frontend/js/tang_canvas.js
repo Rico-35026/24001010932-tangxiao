@@ -183,10 +183,9 @@
   tang_resize();
   tang_start();
 
-  console.log('[宠物医疗平台] 首页加载完成', {
-    page: 'index.html',
-    name: '唐笑',
-    studentId: '24001010932',
+  console.log('[宠物医疗平台] 页面加载完成', {
+    page: window.location.pathname.split('/').pop() || 'index.html',
+    title: document.title,
     particles: tang_particles.length
   });
 })();

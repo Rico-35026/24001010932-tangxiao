@@ -183,6 +183,9 @@
           return;
         }
 
+        /* 评价条目放入固定高度的滚动容器，默认约 3 条，更多评价可上下滑动查看 */
+        var tang_list = tangPage.el('div', 'tang_review_list');
+
         tang_reviews.forEach(function (tang_review) {
           var tang_item = tangPage.el('div', 'tang_review_item');
           var tang_meta = tangPage.el('div', 'tang_review_meta');
@@ -191,8 +194,14 @@
           tang_item.appendChild(tang_meta);
           tang_item.appendChild(tangPage.el('div', 'tang_review_stars', tang_stars(tang_review.tang_rating)));
           tang_item.appendChild(tangPage.el('p', 'tang_review_text', tang_review.tang_content));
-          tang_reviewBox.appendChild(tang_item);
+          tang_list.appendChild(tang_item);
         });
+
+        tang_reviewBox.appendChild(tang_list);
+
+        if (tang_reviews.length > 3) {
+          tang_reviewBox.appendChild(tangPage.el('p', 'tang_review_more_hint', '↕ 上下滑动可查看更多评价'));
+        }
       })
       .catch(function (tang_error) {
         console.error('[宠物医疗平台] 评价请求异常', tang_error);

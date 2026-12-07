@@ -161,7 +161,16 @@
     '漏食慢食球': './images/slow feeder ball.jpg',
     '弹力飞盘': './images/pet frisbee.jpg',
     '猫咪隧道': './images/collapsible cat tunnel.jpg',
-    '智能互动球': './images/pet interactive ball.jpg'
+    '智能互动球': './images/pet interactive ball.jpg',
+    '鸡胸肉干': './images/pet chicken jerky treats.jpg',
+    '冻干三文鱼粒': './images/freeze-dried salmon cubes for pets.jpg',
+    '磨牙洁齿棒': './images/dog dental chew stick.jpg',
+    '猫条混合装': './images/lickable cat treat.jpg',
+    '羊奶酪粒': './images/goat milk cheese treats.jpg',
+    '冻干蛋黄': './images/freeze-dried egg yolk treats.jpg',
+    '低敏火鸡肉粒': './images/freeze-dried turkey cubes for pets.jpg',
+    '蔬果磨牙饼干': './images/veggie and fruit biscuits for pets.jpg',
+    '冻干鸡肉粒': './images/freeze-dried chicken cubes for pets.jpg'
   };
 
   /* 多图商品的画廊：详情页可左右滑动查看（数组第一张与独立图片一致） */
@@ -297,4 +306,56 @@
     cartCount: tang_cartCount,
     toast: tang_toast
   };
+
+  /* 返回上一页按钮：固定左下角浮动，内联样式不依赖外部 CSS；首页不显示，无历史时回首页 */
+  function tang_initBackButton() {
+    var tang_path = window.location.pathname;
+    var tang_file = tang_path.substring(tang_path.lastIndexOf('/') + 1);
+
+    if (!tang_file || tang_file === 'index.html') {
+      return;
+    }
+
+    var tang_btn = document.createElement('button');
+    tang_btn.type = 'button';
+    tang_btn.textContent = '← 返回';
+    tang_btn.setAttribute('aria-label', '返回上一页');
+
+    var tang_style = tang_btn.style;
+    tang_style.position = 'fixed';
+    tang_style.left = '22px';
+    tang_style.bottom = '22px';
+    tang_style.zIndex = '80';
+    tang_style.padding = '10px 18px';
+    tang_style.border = '1px solid rgba(94,234,212,0.45)';
+    tang_style.borderRadius = '999px';
+    tang_style.background = 'rgba(10,31,41,0.92)';
+    tang_style.color = '#5eead4';
+    tang_style.fontFamily = 'inherit';
+    tang_style.fontSize = '13px';
+    tang_style.cursor = 'pointer';
+    tang_style.boxShadow = '0 8px 24px rgba(0,0,0,0.35)';
+    tang_style.backdropFilter = 'blur(8px)';
+    tang_style.transition = 'transform 0.25s ease, background 0.25s ease';
+
+    tang_btn.addEventListener('mouseenter', function () {
+      tang_style.transform = 'translateX(-3px)';
+      tang_style.background = 'rgba(10,31,41,1)';
+    });
+    tang_btn.addEventListener('mouseleave', function () {
+      tang_style.transform = 'translateX(0)';
+      tang_style.background = 'rgba(10,31,41,0.92)';
+    });
+    tang_btn.addEventListener('click', function () {
+      if (window.history.length > 1) {
+        window.history.back();
+      } else {
+        window.location.href = './index.html';
+      }
+    });
+
+    document.body.appendChild(tang_btn);
+  }
+
+  tang_initBackButton();
 })();

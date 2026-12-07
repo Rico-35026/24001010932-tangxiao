@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<!--
+姓名：唐笑（tangxiao） | 学号：24001010932 | 时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>数据库连接 | 宠物医疗平台</title>
+  <link rel="stylesheet" href="./css/tangxiao.css">
+</head>
+<body>
+  <canvas id="tang_canvas" class="tang_canvas"></canvas>
+  <div class="tang_aurora tang_aurora_left"></div>
+  <div class="tang_aurora tang_aurora_right"></div>
+
+  <main class="tang_db_main">
+    <a class="tang_back" href="./index.html">← 返回首页</a>
+
+    <header class="tang_db_header">
+      <div class="tang_badge">
+        <span class="tang_badge_dot"></span>
+        数据库连接检测
+      </div>
+      <h1 class="tang_db_title">连接 <span class="tang_db_title_accent">MySQL</span> 数据库</h1>
+      <p class="tang_db_subtitle">输入数据库账号与密码，验证宠物医疗平台的数据存储是否可用</p>
+    </header>
+
+    <section class="tang_db_card" aria-labelledby="tang_db_form_title">
+      <h2 id="tang_db_form_title" class="tang_db_card_title">连接信息</h2>
+
+      <form id="tang_db_form" class="tang_db_form" novalidate>
+        <div class="tang_field">
+          <label class="tang_field_label" for="tang_db_user">用户名</label>
+          <input
+            class="tang_field_input"
+            id="tang_db_user"
+            name="user"
+            type="text"
+            value="root"
+            autocomplete="username"
+            placeholder="请输入数据库用户名"
+            required>
+        </div>
+
+        <div class="tang_field">
+          <label class="tang_field_label" for="tang_db_password">密码</label>
+          <input
+            class="tang_field_input"
+            id="tang_db_password"
+            name="password"
+            type="password"
+            value="123456"
+            autocomplete="current-password"
+            placeholder="请输入数据库密码"
+            required>
+        </div>
+
+        <p class="tang_db_hint">主机与目标数据库由后端 <code>backend/.env</code> 统一配置，默认 127.0.0.1:3306。</p>
+
+        <button class="tang_db_submit" id="tang_db_submit" type="submit">连接数据库</button>
+      </form>
+
+      <div class="tang_db_result" id="tang_db_result" hidden>
+        <div class="tang_db_result_head">
+          <span class="tang_db_result_icon" id="tang_db_result_icon"></span>
+          <div>
+            <h3 class="tang_db_result_title" id="tang_db_result_title"></h3>
+            <p class="tang_db_result_msg" id="tang_db_result_msg"></p>
+          </div>
+        </div>
+        <dl class="tang_db_detail" id="tang_db_detail"></dl>
+      </div>
+    </section>
+
+    <footer class="tang_footer">
+      <span>宠物医疗平台 · Node.js + Express + MySQL</span>
+      <span>唐笑 · 24001010932</span>
+    </footer>
+  </main>
+
+  <script src="./js/tang_canvas.js"></script>
+  <script src="./js/tang_page_common.js"></script>
+  <script src="./js/tang_database.js"></script>
+</body>
+</html>

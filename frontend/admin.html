@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<!--
+姓名：唐笑（tangxiao） | 学号：24001010932 | 时间：2026-12-03 | 大模型：GLM-5.3-Flash
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>后台管理 - 宠物医疗平台</title>
+  <link rel="stylesheet" href="./css/tangxiao.css">
+</head>
+<body>
+  <canvas id="tang_canvas" class="tang_canvas"></canvas>
+  <div class="tang_aurora tang_aurora_left"></div>
+  <div class="tang_aurora tang_aurora_right"></div>
+
+  <header class="tang_admin_header">
+    <a class="tang_admin_brand" href="./admin.html">
+      <i class="tang_iconfont tang_icon_medical"></i>
+      <span>宠物医疗平台 · 后台管理</span>
+    </a>
+    <nav class="tang_admin_nav">
+      <a href="./admin.html" data-active="true">仪表盘</a>
+      <a href="./admin_product.html">商品管理</a>
+      <a href="./admin_service.html">服务管理</a>
+      <a href="./admin_appointment.html">预约管理</a>
+      <a href="./index.html">返回前台</a>
+    </nav>
+    <div class="tang_admin_user">
+      <span>管理员：<b id="tang_admin_name">--</b></span>
+      <button class="tang_admin_logout" id="tang_admin_logout" type="button">退出登录</button>
+    </div>
+  </header>
+
+  <main class="tang_admin_container">
+    <h1 class="tang_admin_title">数据概览</h1>
+    <div class="tang_admin_stats" id="tang_admin_stats"></div>
+
+    <div class="tang_admin_charts">
+      <div class="tang_admin_chart_card">
+        <h3>商品分类占比</h3>
+        <div class="tang_admin_chart" id="tang_chart_type"></div>
+      </div>
+      <div class="tang_admin_chart_card">
+        <h3>预约状态分布</h3>
+        <div class="tang_admin_chart" id="tang_chart_status"></div>
+      </div>
+      <div class="tang_admin_chart_card" style="grid-column: span 2;">
+        <h3>各科室预约数量</h3>
+        <div class="tang_admin_chart" id="tang_chart_dept"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="tang_footer tang_admin_footer">
+    <span>宠物医疗平台 · 后台管理</span>
+    <span>唐笑 · 24001010932</span>
+  </footer>
+
+  <script src="./js/tang_canvas.js"></script>
+  <script src="./js/tang_page_common.js"></script>
+  <script src="./js/tang_admin_common.js"></script>
+  <script src="./js/tang_echarts.js"></script>
+  <script src="./js/tang_admin.js"></script>
+</body>
+</html>

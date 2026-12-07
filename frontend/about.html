@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<!--
+姓名：唐笑（tangxiao） | 学号：24001010932 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>关于平台 | 宠物医疗平台</title>
+  <link rel="stylesheet" href="./css/tangxiao.css">
+</head>
+<body>
+  <canvas id="tang_canvas" class="tang_canvas"></canvas>
+  <div class="tang_aurora tang_aurora_left"></div>
+  <div class="tang_aurora tang_aurora_right"></div>
+
+  <main class="tang_page">
+    <nav class="tang_crumb">
+      <a href="./index.html">首页</a>
+      <span class="tang_crumb_sep">/</span>
+      <span class="tang_crumb_current">关于平台</span>
+    </nav>
+
+    <header class="tang_page_head">
+      <span class="tang_page_icon"><i class="tang_iconfont tang_icon_medical"></i></span>
+      <div>
+        <h1 class="tang_page_title">关于宠物医疗平台</h1>
+        <p class="tang_page_desc">高级网页设计 I 三级项目 · 自选题目 · PC 端</p>
+      </div>
+    </header>
+
+    <section class="tang_section">
+      <h2 class="tang_section_title">项目简介</h2>
+      <p class="tang_paragraph">
+        宠物医疗平台面向养宠家庭，提供宠物分类浏览、寄养与托运、宠物商城、在线看病预约与个人中心等功能。
+        前台使用原生 HTML、CSS 与 JavaScript 实现，后端采用 Node.js + Express 提供 RESTful 接口，
+        数据统一存储在 MySQL 数据库中。页面中的商品、服务、预约与托运城市等数据均来自本地后端接口。
+      </p>
+      <p class="tang_paragraph">
+        项目由唐笑（学号 24001010932）独立完成，作为高级网页设计 I 三级项目的期末大作业。
+      </p>
+    </section>
+
+    <section class="tang_section">
+      <h2 class="tang_section_title">功能导航</h2>
+      <div class="tang_links">
+        <a class="tang_link_card" href="./pet_category.html">
+          <span class="tang_link_icon"><i class="tang_iconfont tang_icon_pet"></i></span>
+          <span>
+            <span class="tang_link_name">宠物分类</span>
+            <span class="tang_link_desc">按物种浏览平台在册宠物的饲养特点</span>
+          </span>
+          <span class="tang_link_arrow">→</span>
+        </a>
+        <a class="tang_link_card" href="./pet_foster.html">
+          <span class="tang_link_icon"><i class="tang_iconfont tang_icon_foster"></i></span>
+          <span>
+            <span class="tang_link_name">寄养与托运</span>
+            <span class="tang_link_desc">寄养房型、热门城市托运与上门服务</span>
+          </span>
+          <span class="tang_link_arrow">→</span>
+        </a>
+        <a class="tang_link_card" href="./list.html">
+          <span class="tang_link_icon"><i class="tang_iconfont tang_icon_outfit"></i></span>
+          <span>
+            <span class="tang_link_name">商品列表</span>
+            <span class="tang_link_desc">分类筛选、分页浏览与商品详情</span>
+          </span>
+          <span class="tang_link_arrow">→</span>
+        </a>
+        <a class="tang_link_card" href="./search.html">
+          <span class="tang_link_icon"><i class="tang_iconfont tang_icon_toy"></i></span>
+          <span>
+            <span class="tang_link_name">搜索商品</span>
+            <span class="tang_link_desc">按名称、品牌与描述关键词检索</span>
+          </span>
+          <span class="tang_link_arrow">→</span>
+        </a>
+        <a class="tang_link_card" href="./medical_appointment.html">
+          <span class="tang_link_icon"><i class="tang_iconfont tang_icon_medical"></i></span>
+          <span>
+            <span class="tang_link_name">看病预约</span>
+            <span class="tang_link_desc">提交预约信息并查看最近预约记录</span>
+          </span>
+          <span class="tang_link_arrow">→</span>
+        </a>
+        <a class="tang_link_card" href="./profile.html">
+          <span class="tang_link_icon"><i class="tang_iconfont tang_icon_pet"></i></span>
+          <span>
+            <span class="tang_link_name">个人中心</span>
+            <span class="tang_link_desc">登录后查看资料与我的预约</span>
+          </span>
+          <span class="tang_link_arrow">→</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="tang_section">
+      <h2 class="tang_section_title">技术栈</h2>
+      <div class="tang_info_grid">
+        <div class="tang_info_item">
+          <h3 class="tang_info_title">前端</h3>
+          <p class="tang_info_desc">原生 HTML、CSS、JavaScript，本地 iconfont 图标字体，Canvas 粒子背景动画，无第三方框架。</p>
+        </div>
+        <div class="tang_info_item">
+          <h3 class="tang_info_title">后端</h3>
+          <p class="tang_info_desc">Node.js + Express，RESTful + MVC 结构，统一 JSON 响应格式，服务端口 9932。</p>
+        </div>
+        <div class="tang_info_item">
+          <h3 class="tang_info_title">数据库</h3>
+          <p class="tang_info_desc">MySQL，商品、服务、预约、托运城市与用户等数据表，凭据统一放在 .env 中管理。</p>
+        </div>
+        <div class="tang_info_item">
+          <h3 class="tang_info_title">安全</h3>
+          <p class="tang_info_desc">用户密码使用 scrypt 加盐哈希存储，登录令牌保存在数据库中并设置 7 天有效期。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="tang_section">
+      <h2 class="tang_section_title">使用说明</h2>
+      <div class="tang_info_grid">
+        <div class="tang_info_item">
+          <h3 class="tang_info_title">启动方式</h3>
+          <p class="tang_info_desc">在项目根目录运行 tang_start.bat，或进入 backend 目录执行 node server.js，然后访问 http://localhost:9932。</p>
+        </div>
+        <div class="tang_info_item">
+          <h3 class="tang_info_title">演示账号</h3>
+          <p class="tang_info_desc">管理员：tangxiao / Tang123456；普通用户：tang_zhang / Tang123456，也可自行注册新账号体验。</p>
+        </div>
+        <div class="tang_info_item">
+          <h3 class="tang_info_title">数据说明</h3>
+          <p class="tang_info_desc">页面展示的商品、服务与预约记录均为课程演示用测试数据，不构成真实医疗建议。</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="tang_footer">
+      <span>宠物医疗平台 · Node.js + Express + MySQL</span>
+      <span>唐笑 · 24001010932</span>
+    </footer>
+  </main>
+
+  <script src="./js/tang_canvas.js"></script>
+  <script src="./js/tang_page_common.js"></script>
+</body>
+</html>

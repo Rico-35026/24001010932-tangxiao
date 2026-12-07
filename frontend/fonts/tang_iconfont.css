@@ -1,0 +1,30 @@
+/**
+ * 姓名：唐笑（tangxiao） | 学号：24001010932 | 时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash
+ * 宠物医疗平台 iconfont 图标字体样式（图标来源于 iconfont.cn，已下载并本地化，禁止引用外部 CDN）
+ */
+
+@font-face {
+  font-family: "tang_iconfont";
+  src: url("iconfont.woff2") format("woff2"),
+       url("iconfont.woff") format("woff"),
+       url("iconfont.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: block;
+}
+
+.tang_iconfont {
+  font-family: "tang_iconfont" !important;
+  font-style: normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.tang_icon_bath::before { content: "\ea01"; }
+.tang_icon_foster::before { content: "\ea02"; }
+.tang_icon_home::before { content: "\ea03"; }
+.tang_icon_medical::before { content: "\ea04"; }
+.tang_icon_medicine::before { content: "\ea05"; }
+.tang_icon_outfit::before { content: "\ea06"; }
+.tang_icon_pet::before { content: "\ea07"; }
+.tang_icon_toy::before { content: "\ea08"; }

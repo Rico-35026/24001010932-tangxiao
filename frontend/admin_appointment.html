@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<!--
+姓名：唐笑（tangxiao） | 学号：24001010932 | 时间：2026-12-03 | 大模型：GLM-5.3-Flash
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>预约管理 - 后台</title>
+  <link rel="stylesheet" href="./css/tangxiao.css">
+</head>
+<body>
+  <canvas id="tang_canvas" class="tang_canvas"></canvas>
+  <div class="tang_aurora tang_aurora_left"></div>
+  <div class="tang_aurora tang_aurora_right"></div>
+
+  <header class="tang_admin_header">
+    <a class="tang_admin_brand" href="./admin.html">
+      <i class="tang_iconfont tang_icon_medical"></i>
+      <span>宠物医疗平台 · 后台管理</span>
+    </a>
+    <nav class="tang_admin_nav">
+      <a href="./admin.html">仪表盘</a>
+      <a href="./admin_product.html">商品管理</a>
+      <a href="./admin_service.html">服务管理</a>
+      <a href="./admin_appointment.html" data-active="true">预约管理</a>
+      <a href="./index.html">返回前台</a>
+    </nav>
+    <div class="tang_admin_user">
+      <span>管理员：<b id="tang_admin_name">--</b></span>
+      <button class="tang_admin_logout" id="tang_admin_logout" type="button">退出登录</button>
+    </div>
+  </header>
+
+  <main class="tang_admin_container">
+    <h1 class="tang_admin_title">预约管理</h1>
+    <div class="tang_filter">
+      <select class="tang_filter_input" id="tang_filter_status" style="width:140px">
+        <option value="">全部状态</option>
+        <option value="待就诊">待就诊</option>
+        <option value="已完成">已完成</option>
+        <option value="已取消">已取消</option>
+      </select>
+      <form class="tang_filter_search" id="tang_search_form">
+        <input class="tang_filter_input" id="tang_search_keyword" type="search" placeholder="主人 / 手机号 / 宠物 / 症状">
+        <button class="tang_filter_btn" type="submit">搜索</button>
+      </form>
+      <button class="tang_btn tang_btn_primary" id="tang_btn_add" type="button">+ 新增预约</button>
+    </div>
+
+    <div class="tang_table_wrap" style="margin-top:16px">
+      <table class="tang_table">
+        <thead>
+          <tr><th>ID</th><th>主人</th><th>手机</th><th>宠物</th><th>科室</th><th>就诊日期</th><th>症状</th><th>状态</th><th>创建时间</th><th>操作</th></tr>
+        </thead>
+        <tbody id="tang_table_body"></tbody>
+      </table>
+    </div>
+    <nav class="tang_pager" id="tang_pager"></nav>
+  </main>
+
+  <footer class="tang_footer tang_admin_footer">
+    <span>宠物医疗平台 · 后台管理</span>
+    <span>唐笑 · 24001010932</span>
+  </footer>
+
+  <script src="./js/tang_canvas.js"></script>
+  <script src="./js/tang_page_common.js"></script>
+  <script src="./js/tang_admin_common.js"></script>
+  <script src="./js/tang_admin_appointment.js"></script>
+</body>
+</html>
