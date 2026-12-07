@@ -1976,6 +1976,41 @@ body {
   grid-template-columns: 1fr;
 }
 
+/* Modal 内原生表单元素兜底：统一深底 + 浅字 */
+.tang_modal .tang_form > .tang_form_row > select,
+.tang_modal .tang_form > .tang_form_row > input[type="text"],
+.tang_modal .tang_form > .tang_form_row > input[type="tel"],
+.tang_modal .tang_form > .tang_form_row > input[type="number"],
+.tang_modal .tang_form > .tang_form_row > input[type="date"],
+.tang_modal .tang_form > .tang_form_row > input[type="email"],
+.tang_modal .tang_form > .tang_form_row > textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 11px;
+  background: rgba(4, 14, 20, 0.75);
+  color: var(--tang_text);
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.22s ease, box-shadow 0.22s ease;
+  box-sizing: border-box;
+}
+.tang_modal .tang_form > .tang_form_row > select:focus,
+.tang_modal .tang_form > .tang_form_row > input:focus,
+.tang_modal .tang_form > .tang_form_row > textarea:focus {
+  border-color: rgba(94, 234, 212, 0.6);
+  box-shadow: 0 0 0 3px rgba(94, 234, 212, 0.15);
+}
+.tang_modal .tang_form > .tang_form_row > select option {
+  background: #071a24;
+  color: var(--tang_text);
+}
+.tang_modal .tang_form > .tang_form_row > input::placeholder,
+.tang_modal .tang_form > .tang_form_row > textarea::placeholder {
+  color: rgba(230, 246, 244, 0.35);
+}
+
 /* 后台无权访问遮罩 */
 .tang_forbidden_box {
   width: min(420px, calc(100% - 32px));

@@ -275,7 +275,7 @@
       <div class="transport_cta_inner">
         <h3 class="transport_cta_title">立即为您的爱宠预约托运</h3>
         <p class="transport_cta_desc">从预约、报价、取宠到交接，全流程在线处理</p>
-        <a class="transport_cta_btn" href="./appointment.html">前往预约 →</a>
+        <button class="transport_cta_btn" type="button" data-tang_modal_open="tang_modal_customer">立即为爱宠报价 →</button>
       </div>
     </section>
 
@@ -304,13 +304,13 @@
       <form id="tang_transport_form" class="tang_form" novalidate>
         <div class="tang_form_row">
           <label>出发城市 *</label>
-          <select name="tang_from" required>
+          <select class="tang_select" name="tang_from" required>
             <option value="">请选择出发城市</option>
           </select>
         </div>
         <div class="tang_form_row">
           <label>目的城市 *</label>
-          <select name="tang_to" required>
+          <select class="tang_select" name="tang_to" required>
             <option value="">请选择目的城市</option>
           </select>
         </div>
