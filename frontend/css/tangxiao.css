@@ -3177,24 +3177,49 @@ body {
   font-size: 22px; color: var(--tang_mint);
 }
 
-/* SEO Intro：深色卡片 */
+/* SEO Intro：平铺布局 1:1 还原原图（标题左对齐 + 小节分隔线） */
 .pet_transport_page .ycb_seo_intro {
-  background: rgba(255,255,255,0.03);
-  border: 1px solid var(--tang_line);
-  border-radius: 14px;
-  padding: 32px 40px;
+  padding: 8px 0 0;
   font-size: 15px;
   line-height: 1.9;
   color: var(--tang_text_soft);
 }
+.pet_transport_page .ycb_seo_title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--tang_text);
+}
+.pet_transport_page .ycb_seo_hr {
+  border: 0;
+  border-top: 1px solid var(--tang_line);
+  margin: 14px 0 16px;
+}
 .pet_transport_page .ycb_seo_intro p { margin: 0 0 14px; }
-.pet_transport_page .ycb_seo_intro ul { margin: 0 0 14px; padding-left: 22px; }
+.pet_transport_page .ycb_seo_intro ul { margin: 0 0 16px; padding-left: 22px; }
 .pet_transport_page .ycb_seo_intro ul li { margin: 0 0 6px; }
 .pet_transport_page .ycb_seo_intro h3 {
-  font-size: 18px; font-weight: 600; color: var(--tang_mint);
-  margin: 18px 0 8px;
+  font-size: 17px; font-weight: 700; color: var(--tang_text);
+  margin: 20px 0 0;
 }
+.pet_transport_page .ycb_seo_intro h3 + .ycb_seo_hr { margin: 12px 0 14px; }
 .pet_transport_page .ycb_seo_intro strong { color: var(--tang_text); }
+.pet_transport_page .ycb_seo_tip {
+  color: #f0856d;
+  font-size: 13.5px;
+  margin: 4px 0 18px;
+}
+.pet_transport_page .ycb_seo_tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 28px;
+}
+.pet_transport_page .ycb_seo_tags a {
+  color: #e8a65d;
+  font-size: 13.5px;
+  text-decoration: none;
+}
+.pet_transport_page .ycb_seo_tags a:hover { color: var(--tang_mint); }
 
 /* 托运方式：深色卡片 + mint 图标底 */
 .pet_transport_page .transport_methods {
