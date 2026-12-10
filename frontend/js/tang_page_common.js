@@ -170,7 +170,15 @@
     '冻干蛋黄': './images/freeze-dried egg yolk treats.jpg',
     '低敏火鸡肉粒': './images/freeze-dried turkey cubes for pets.jpg',
     '蔬果磨牙饼干': './images/veggie and fruit biscuits for pets.jpg',
-    '冻干鸡肉粒': './images/freeze-dried chicken cubes for pets.jpg'
+    '冻干鸡肉粒': './images/freeze-dried chicken cubes for pets.jpg',
+    '体外驱虫滴剂': './images/pet_topical flea.jpg',
+    '体内驱虫片': './images/pet_internal deworming tablets.jpg',
+    '宠物益生菌': './images/pet probiotics.jpg',
+    '关节营养软骨素': './images/pet_ joint chondroitin supplement.jpg',
+    '皮肤舒缓喷剂': './images/pet skin soothing spray.jpg',
+    '耳道清洁液': './images/pet ear cleaning solution.jpg',
+    '眼部护理滴液': './images/pet eye care solution.jpg',
+    '宠物感冒颗粒': './images/pet cold granules.jpg'
   };
 
   /* 多图商品的画廊：详情页可左右滑动查看（数组第一张与独立图片一致） */
