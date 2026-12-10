@@ -3364,7 +3364,37 @@ body {
 .pet_transport_page .order-card_pet { color: var(--tang_text); font-size: 14px; }
 .pet_transport_page .order-card_date { color: var(--tang_text_mute); font-size: 14px; }
 
-/* Decision Grid */
+/* Decision：上平面板 + 下 2×2 卡片（1:1 还原原图） */
+.pet_transport_page .transport_decision_panel {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--tang_line);
+  border-radius: 12px;
+  padding: 24px 28px;
+  margin-bottom: 18px;
+  font-size: 14.5px;
+  line-height: 1.8;
+  color: var(--tang_text_soft);
+}
+.pet_transport_page .transport_decision_panel_title {
+  color: var(--tang_text);
+  font-size: 17px; font-weight: 700;
+  margin: 0 0 10px;
+}
+.pet_transport_page .transport_decision_panel p { margin: 0 0 10px; }
+.pet_transport_page .transport_decision_panel h4 {
+  color: var(--tang_text);
+  font-size: 15px; font-weight: 700;
+  margin: 16px 0 6px;
+}
+.pet_transport_page .transport_decision_panel ul {
+  margin: 0 0 6px; padding-left: 20px;
+}
+.pet_transport_page .transport_decision_panel ul li { margin: 0 0 4px; }
+.pet_transport_page .transport_decision_risk {
+  color: #f0856d;
+  font-size: 13.5px;
+  margin: 12px 0 0 !important;
+}
 .pet_transport_page .transport_decision_grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -3378,8 +3408,8 @@ body {
   min-width: 0;
 }
 .pet_transport_page .transport_decision_card_title {
-  color: var(--tang_mint);
-  font-size: 17px; font-weight: 600;
+  color: var(--tang_text);
+  font-size: 16px; font-weight: 700;
   line-height: 1.5;
   margin: 0 0 8px;
 }
@@ -3389,8 +3419,8 @@ body {
   margin: 0;
 }
 .pet_transport_page .transport_decision_card_suitable {
-  color: var(--tang_sky);
-  font-size: 13px; line-height: 1.6;
+  color: #e8a65d;
+  font-size: 13.5px; line-height: 1.6;
   margin: 8px 0 0;
 }
 .pet_transport_page .transport_decision_card_list {
